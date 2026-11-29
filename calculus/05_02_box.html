@@ -20,7 +20,7 @@
     }
 
     main {
-        max-width: 1000px;
+        max-width: 1400px;
         margin: auto;
     }
 
@@ -80,11 +80,16 @@
         font-size: 24px;
     }
 
-    .visualizations {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-    }
+   .visualizations {
+       display: grid;
+       grid-template-columns: 1fr 1fr 1.4fr;
+       gap: 15px;
+       align-items: stretch;
+   }
+   
+   .visualizations > div {
+       min-width: 0;
+   }
 
     .visualization {
         text-align: center;
@@ -94,7 +99,7 @@
     }
 
     .graph-container {
-        margin-top: 20px;
+        margin-top: 0;
     }
 
     svg {
@@ -280,13 +285,18 @@
 
         <div class="visualization graph-container">
 
-            <h3>The Volume Function</h3>
+                <h3>The Volume Function</h3>
 
-            <svg id="volumeGraph"
-                 viewBox="0 0 600 330"
-                 role="img"
-                 aria-label="Volume as a function of cut size">
-            </svg>
+                <svg id="volumeGraph"
+                     viewBox="0 0 600 330"
+                     role="img"
+                     aria-label="Volume as a function of cut size">
+                </svg>
+
+                <p style="color:#64748b; font-size:14px;">
+                    The volume changes as the size
+                    of the corner squares increases.
+                </p>
 
         </div>
 
