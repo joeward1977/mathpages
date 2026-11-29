@@ -1,0 +1,853 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designing a Box</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f8fafc;
+        color: #243447;
+        margin: 0;
+        padding: 25px;
+    }
+
+    main {
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    a {
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+    h1 {
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+
+    .eyebrow {
+        color: #64748b;
+        font-size: 13px;
+        letter-spacing: 2px;
+        font-weight: bold;
+        margin-top: 30px;
+    }
+
+    .intro {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .card {
+        background: white;
+        border: 1px solid #dce2e8;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+    }
+
+    .measurements {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .measurement {
+        background: #f1f5f9;
+        padding: 16px 8px;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .measurement span {
+        display: block;
+        font-size: 13px;
+        color: #64748b;
+        margin-bottom: 8px;
+    }
+
+    .measurement strong {
+        font-size: 24px;
+    }
+
+    .visualizations {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .visualization {
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px;
+    }
+
+    .graph-container {
+        margin-top: 20px;
+    }
+
+    svg {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .graph-container svg {
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .slider-container {
+        margin: 25px 0;
+    }
+
+    input[type="range"] {
+        width: 100%;
+        accent-color: #2563eb;
+        cursor: pointer;
+        margin-top: 12px;
+    }
+
+    .slider-labels {
+        display: flex;
+        justify-content: space-between;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: white;
+        color: #243447;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    button:hover {
+        background: #f1f5f9;
+    }
+
+    li {
+        margin-bottom: 12px;
+        line-height: 1.5;
+    }
+
+    footer {
+        text-align: center;
+        color: #64748b;
+        font-size: 13px;
+        padding: 20px;
+    }
+
+    @media (max-width: 700px) {
+        .visualizations {
+            grid-template-columns: 1fr;
+        }
+
+        .measurements {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        body {
+            padding: 15px;
+        }
+    }
+</style>
+</head>
+
+<body>
+<main>
+
+    <a href="../index.html">← Math Explorations</a>
+
+    <div class="eyebrow">
+        CALCULUS · UNIT 5.5 · OPTIMIZATION
+    </div>
+
+    <h1>Designing a Box</h1>
+
+    <p class="intro">
+        A company wants to create an open-top box
+        from a rectangular piece of cardboard
+        measuring 20 inches by 32 inches.
+        Equal squares will be cut from each corner,
+        and the remaining sides will be folded upward.
+        What size squares should be removed to
+        maximize the volume of the box?
+    </p>
+
+    <div class="card">
+
+        <div class="measurements">
+
+            <div class="measurement">
+                <span>Length</span>
+                <strong id="length">26 in</strong>
+            </div>
+
+            <div class="measurement">
+                <span>Width</span>
+                <strong id="width">14 in</strong>
+            </div>
+
+            <div class="measurement">
+                <span>Height</span>
+                <strong id="height">3 in</strong>
+            </div>
+
+            <div class="measurement">
+                <span>Volume</span>
+                <strong id="volume">1092 in³</strong>
+            </div>
+
+        </div>
+
+        <div class="slider-container">
+
+            <label for="cutSlider">
+                <strong>
+                    Adjust the size of the corner squares
+                </strong>
+            </label>
+
+            <input
+                type="range"
+                id="cutSlider"
+                min="0"
+                max="10"
+                step="0.1"
+                value="3"
+            >
+
+            <div class="slider-labels">
+                <span>0 in</span>
+                <span>5 in</span>
+                <span>10 in</span>
+            </div>
+
+        </div>
+
+        <div class="visualizations">
+
+            <div class="visualization">
+                <h3>The Cardboard</h3>
+
+                <svg id="cardboard"
+                     viewBox="0 0 400 320"
+                     role="img"
+                     aria-label="Cardboard cutting diagram">
+                </svg>
+
+                <p style="color:#64748b; font-size:14px;">
+                    The red squares are removed.
+                    The green rectangle becomes the base.
+                </p>
+            </div>
+
+            <div class="visualization">
+                <h3>The Resulting Box</h3>
+
+                <svg id="box"
+                     viewBox="0 0 400 320"
+                     role="img"
+                     aria-label="Three-dimensional box">
+                </svg>
+
+                <p style="color:#64748b; font-size:14px;">
+                    The remaining sides are folded upward
+                    to create an open-top box.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="visualization graph-container">
+
+            <h3>The Volume Function</h3>
+
+            <svg id="volumeGraph"
+                 viewBox="0 0 600 330"
+                 role="img"
+                 aria-label="Volume as a function of cut size">
+            </svg>
+
+        </div>
+
+        <p style="color:#64748b; text-align:center;">
+            Observe how increasing the height of the box
+            also decreases the dimensions of its base.
+        </p>
+
+        <button onclick="resetActivity()">
+            Reset Exploration
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Questions to Explore</h2>
+
+        <ol>
+
+            <li>
+                What happens to the length and width
+                of the box as the size of the corner
+                squares increases?
+            </li>
+
+            <li>
+                Why is the volume zero when no
+                squares are removed?
+            </li>
+
+            <li>
+                Why is the volume also zero when
+                the corner squares measure 10 inches
+                on each side?
+            </li>
+
+            <li>
+                Why does increasing the height
+                initially increase the volume but
+                eventually decrease it?
+            </li>
+
+            <li>
+                What size squares appear to produce
+                the greatest possible volume?
+            </li>
+
+            <li>
+                What are the dimensions of the box
+                at this maximum?
+            </li>
+
+            <li>
+                What do you notice about the slope
+                of the volume graph at its highest point?
+            </li>
+
+            <li>
+                How could you use calculus to prove
+                that your conjecture is correct?
+            </li>
+
+        </ol>
+
+    </div>
+
+    <footer>
+        Math Explorations · Humanity's Language
+        for Understanding Change
+    </footer>
+
+</main>
+
+<script>
+
+const slider = document.getElementById("cutSlider");
+const cardboard = document.getElementById("cardboard");
+const box = document.getElementById("box");
+const graph = document.getElementById("volumeGraph");
+
+function format(value) {
+    return Number(value.toFixed(2)).toString();
+}
+
+function volumeFunction(x) {
+    return x * (32 - 2*x) * (20 - 2*x);
+}
+
+function update() {
+
+    const x = Number(slider.value);
+
+    const length = 32 - 2*x;
+    const width = 20 - 2*x;
+    const height = x;
+    const volume = volumeFunction(x);
+
+    document.getElementById("length").textContent =
+        format(length) + " in";
+
+    document.getElementById("width").textContent =
+        format(width) + " in";
+
+    document.getElementById("height").textContent =
+        format(height) + " in";
+
+    document.getElementById("volume").textContent =
+        format(volume) + " in³";
+
+    drawCardboard(x);
+    drawBox(length, width, height);
+    drawGraph(x, volume);
+}
+
+
+// -----------------------------------------
+// DRAW THE CARDBOARD CUTTING DIAGRAM
+// -----------------------------------------
+
+function drawCardboard(x) {
+
+    const scale = 10;
+    const left = 40;
+    const top = 55;
+
+    const sheetWidth = 32 * scale;
+    const sheetHeight = 20 * scale;
+    const cut = x * scale;
+
+    let content = `
+        <rect
+            x="${left}"
+            y="${top}"
+            width="${sheetWidth}"
+            height="${sheetHeight}"
+            fill="#e6d4b9"
+            stroke="#99794e"
+            stroke-width="2"
+        />
+
+        <rect
+            x="${left+cut}"
+            y="${top+cut}"
+            width="${sheetWidth-2*cut}"
+            height="${sheetHeight-2*cut}"
+            fill="#c5d9b5"
+            stroke="#648454"
+            stroke-width="1.5"
+            stroke-dasharray="5 4"
+        />
+    `;
+
+    const corners = [
+        [left, top],
+        [left+sheetWidth-cut, top],
+        [left, top+sheetHeight-cut],
+        [left+sheetWidth-cut, top+sheetHeight-cut]
+    ];
+
+    // Draw the four squares being removed.
+
+    if (cut > 0) {
+
+        corners.forEach(([cx, cy]) => {
+
+            content += `
+                <rect
+                    x="${cx}"
+                    y="${cy}"
+                    width="${cut}"
+                    height="${cut}"
+                    fill="#efb6ad"
+                    stroke="#b85b4d"
+                    stroke-width="1.5"
+                    stroke-dasharray="4 3"
+                />
+
+                <line
+                    x1="${cx}"
+                    y1="${cy}"
+                    x2="${cx+cut}"
+                    y2="${cy+cut}"
+                    stroke="#b85b4d"
+                />
+
+                <line
+                    x1="${cx+cut}"
+                    y1="${cy}"
+                    x2="${cx}"
+                    y2="${cy+cut}"
+                    stroke="#b85b4d"
+                />
+            `;
+        });
+    }
+
+    // Dimension labels.
+
+    content += `
+        <text x="200" y="38"
+            text-anchor="middle"
+            font-size="16" fill="#243447">
+            32 in
+        </text>
+
+        <text x="20" y="155"
+            text-anchor="middle"
+            font-size="16" fill="#243447"
+            transform="rotate(-90 20 155)">
+            20 in
+        </text>
+
+        <text x="200" y="282"
+            text-anchor="middle"
+            font-size="14" fill="#243447">
+            Cut size: ${format(x)} in
+        </text>
+
+        <text x="200" y="305"
+            text-anchor="middle"
+            font-size="13" fill="#64748b">
+            Base: ${format(32-2*x)}
+            × ${format(20-2*x)} in
+        </text>
+    `;
+
+    cardboard.innerHTML = content;
+}
+
+
+// -----------------------------------------
+// DRAW THE THREE-DIMENSIONAL BOX
+// -----------------------------------------
+
+function drawBox(length, width, height) {
+
+    if (height === 0 || width === 0) {
+
+        box.innerHTML = `
+            <text x="200" y="145"
+                text-anchor="middle"
+                font-size="17" fill="#64748b">
+                No usable box is formed.
+            </text>
+
+            <text x="200" y="175"
+                text-anchor="middle"
+                font-size="15" fill="#64748b">
+                Volume = 0 in³
+            </text>
+        `;
+
+        return;
+    }
+
+    const scale = 8;
+
+    const L = length * scale;
+    const W = width * scale * 0.5;
+    const D = width * scale * 0.55;
+    const H = height * scale;
+
+    const ox = (400-L-W)/2;
+    const oy = 155+(D+H)/2;
+
+    // Project a 3D point onto the drawing.
+
+    function P(a,b,c) {
+        return [
+            ox+a*scale+b*scale*0.5,
+            oy-b*scale*0.55-c*scale
+        ];
+    }
+
+    function polygon(points, color) {
+
+        return `
+            <polygon
+                points="${points.map(p =>
+                    p.join(",")).join(" ")}"
+                fill="${color}"
+                stroke="#99794e"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+            />
+        `;
+    }
+
+    // Bottom vertices.
+
+    const A = P(0,0,0);
+    const B = P(length,0,0);
+    const C = P(length,width,0);
+    const Dp = P(0,width,0);
+
+    // Top vertices.
+
+    const E = P(0,0,height);
+    const F = P(length,0,height);
+    const G = P(length,width,height);
+    const Ht = P(0,width,height);
+
+    let content = "";
+
+    // Draw the base and four walls.
+    // The top is intentionally left open.
+
+    content += polygon(
+        [A,B,C,Dp], "#d4b78e"
+    );
+
+    content += polygon(
+        [Dp,C,G,Ht], "#e4cba7"
+    );
+
+    content += polygon(
+        [A,Dp,Ht,E], "#c3a47b"
+    );
+
+    content += polygon(
+        [B,C,G,F], "#b89b73"
+    );
+
+    content += polygon(
+        [A,B,F,E], "#dfc39d"
+    );
+
+    // Length dimension.
+
+    content += `
+        <text
+            x="${(A[0]+B[0])/2}"
+            y="${A[1]+22}"
+            text-anchor="middle"
+            font-size="14"
+            fill="#243447">
+            ${format(length)} in
+        </text>
+    `;
+
+    // Width dimension.
+
+    const wx = (B[0]+C[0])/2+14;
+    const wy = (B[1]+C[1])/2+15;
+
+    content += `
+        <text
+            x="${wx}"
+            y="${wy}"
+            text-anchor="middle"
+            font-size="14"
+            fill="#243447"
+            transform="rotate(-48 ${wx} ${wy})">
+            ${format(width)} in
+        </text>
+    `;
+
+    // Height dimension.
+
+    content += `
+        <text
+            x="${A[0]-10}"
+            y="${(A[1]+E[1])/2+4}"
+            text-anchor="end"
+            font-size="14"
+            fill="#243447">
+            ${format(height)} in
+        </text>
+
+        <text x="200" y="290"
+            text-anchor="middle"
+            font-size="16"
+            fill="#243447">
+            Volume:
+            ${format(length*width*height)} in³
+        </text>
+    `;
+
+    box.innerHTML = content;
+}
+
+
+// -----------------------------------------
+// DRAW THE VOLUME GRAPH
+// -----------------------------------------
+
+function drawGraph(x, volume) {
+
+    const left = 65;
+    const bottom = 270;
+    const plotWidth = 505;
+    const plotHeight = 230;
+    const maxVolume = 1300;
+
+    function X(value) {
+        return left + value/10*plotWidth;
+    }
+
+    function Y(value) {
+        return bottom -
+            value/maxVolume*plotHeight;
+    }
+
+    let content = "";
+
+    // Vertical grid lines.
+
+    for (let t = 0; t <= 10; t++) {
+
+        content += `
+            <line
+                x1="${X(t)}" y1="${Y(maxVolume)}"
+                x2="${X(t)}" y2="${bottom}"
+                stroke="#e2e8f0"
+            />
+
+            <text
+                x="${X(t)}"
+                y="${bottom+20}"
+                text-anchor="middle"
+                font-size="12"
+                fill="#64748b">
+                ${t}
+            </text>
+        `;
+    }
+
+    // Horizontal grid lines.
+
+    for (let v = 0; v <= 1200; v += 200) {
+
+        content += `
+            <line
+                x1="${left}" y1="${Y(v)}"
+                x2="${X(10)}" y2="${Y(v)}"
+                stroke="#e2e8f0"
+            />
+
+            <text
+                x="${left-10}"
+                y="${Y(v)+4}"
+                text-anchor="end"
+                font-size="12"
+                fill="#64748b">
+                ${v}
+            </text>
+        `;
+    }
+
+    // Coordinate axes.
+
+    content += `
+        <line
+            x1="${left}" y1="${Y(maxVolume)-8}"
+            x2="${left}" y2="${bottom}"
+            stroke="#243447"
+            stroke-width="1.5"
+        />
+
+        <line
+            x1="${left}" y1="${bottom}"
+            x2="${X(10)+10}" y2="${bottom}"
+            stroke="#243447"
+            stroke-width="1.5"
+        />
+
+        <text x="318" y="320"
+            text-anchor="middle"
+            font-size="14"
+            fill="#243447">
+            Cut size (inches)
+        </text>
+
+        <text x="16" y="155"
+            text-anchor="middle"
+            font-size="14"
+            fill="#243447"
+            transform="rotate(-90 16 155)">
+            Volume (cubic inches)
+        </text>
+    `;
+
+    // Draw the volume function.
+
+    let path = "";
+
+    for (let i = 0; i <= 200; i++) {
+
+        const t = i/20;
+        const v = volumeFunction(t);
+
+        path += (i === 0 ? "M" : "L")
+            + X(t) + " " + Y(v) + " ";
+    }
+
+    content += `
+        <path
+            d="${path}"
+            fill="none"
+            stroke="#2563eb"
+            stroke-width="3"
+        />
+    `;
+
+    // Draw the moving point and dashed guides.
+
+    content += `
+        <line
+            x1="${X(x)}" y1="${bottom}"
+            x2="${X(x)}" y2="${Y(volume)}"
+            stroke="#2563eb"
+            stroke-dasharray="5 5"
+        />
+
+        <line
+            x1="${left}" y1="${Y(volume)}"
+            x2="${X(x)}" y2="${Y(volume)}"
+            stroke="#2563eb"
+            stroke-dasharray="5 5"
+        />
+
+        <circle
+            cx="${X(x)}"
+            cy="${Y(volume)}"
+            r="6"
+            fill="#2563eb"
+            stroke="white"
+            stroke-width="2"
+        />
+
+        <text
+            x="${X(x)}"
+            y="${Y(volume)-14}"
+            text-anchor="${x>8 ? "end" :
+                         x<2 ? "start" : "middle"}"
+            font-size="13"
+            font-weight="bold"
+            fill="#2563eb">
+            (${format(x)}, ${format(volume)})
+        </text>
+    `;
+
+    graph.innerHTML = content;
+}
+
+
+// -----------------------------------------
+// RESET AND INITIALIZE
+// -----------------------------------------
+
+function resetActivity() {
+    slider.value = 3;
+    update();
+}
+
+slider.addEventListener("input", update);
+
+update();
+
+</script>
+
+</body>
+</html>
