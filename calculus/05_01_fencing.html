@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exploring the Possibilities</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f8fafc;
+        color: #243447;
+        margin: 0;
+        padding: 25px;
+    }
+
+    main {
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    a {
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+    h1 {
+        margin-bottom: 10px;
+        font-size: 36px;
+    }
+
+    .eyebrow {
+        color: #64748b;
+        font-size: 13px;
+        letter-spacing: 2px;
+        font-weight: bold;
+        margin-top: 30px;
+    }
+
+    .intro {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .card {
+        background: white;
+        border: 1px solid #dce2e8;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+    }
+
+    .measurements {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .measurement {
+        background: #f1f5f9;
+        padding: 16px 8px;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .measurement span {
+        display: block;
+        font-size: 13px;
+        color: #64748b;
+        margin-bottom: 8px;
+    }
+
+    .measurement strong {
+        font-size: 24px;
+    }
+
+    .visualizations {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .visualization {
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px;
+    }
+
+    svg {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .slider-container {
+        margin: 25px 0;
+    }
+
+    input[type="range"] {
+        width: 100%;
+        accent-color: #2563eb;
+        cursor: pointer;
+    }
+
+    .slider-labels {
+        display: flex;
+        justify-content: space-between;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: white;
+        color: #243447;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    button:hover {
+        background: #f1f5f9;
+    }
+
+    li {
+        margin-bottom: 12px;
+        line-height: 1.5;
+    }
+
+    footer {
+        text-align: center;
+        color: #64748b;
+        font-size: 13px;
+        padding: 20px;
+    }
+
+    @media (max-width: 700px) {
+        .visualizations {
+            grid-template-columns: 1fr;
+        }
+
+        .measurements {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        body {
+            padding: 15px;
+        }
+    }
+</style>
+</head>
+
+<body>
+<main>
+
+    <a href="../index.html">← Math Explorations</a>
+
+    <div class="eyebrow">
+        CALCULUS · UNIT 5.5 · OPTIMIZATION
+    </div>
+
+    <h1>Exploring the Possibilities</h1>
+
+    <p class="intro">
+        A farmer has 100 meters of fencing and wants to
+        build a rectangular enclosure for some animals.
+        How should the dimensions be chosen to provide
+        the greatest possible area?
+    </p>
+
+    <div class="card">
+
+        <div class="measurements">
+            <div class="measurement">
+                <span>Length</span>
+                <strong id="length">15 m</strong>
+            </div>
+
+            <div class="measurement">
+                <span>Width</span>
+                <strong id="width">35 m</strong>
+            </div>
+
+            <div class="measurement">
+                <span>Perimeter</span>
+                <strong id="perimeter">100 m</strong>
+            </div>
+
+            <div class="measurement">
+                <span>Area</span>
+                <strong id="area">525 m²</strong>
+            </div>
+        </div>
+
+        <div class="slider-container">
+            <label for="lengthSlider">
+                <strong>Adjust the length of the enclosure</strong>
+            </label>
+
+            <input
+                type="range"
+                id="lengthSlider"
+                min="1"
+                max="49"
+                step="0.5"
+                value="15"
+            >
+
+            <div class="slider-labels">
+                <span>1 m</span>
+                <span>25 m</span>
+                <span>49 m</span>
+            </div>
+        </div>
+
+        <div class="visualizations">
+
+            <div class="visualization">
+                <h3>The Enclosure</h3>
+
+                <svg id="enclosure"
+                     viewBox="0 0 400 400"
+                     role="img"
+                     aria-label="Changing rectangular enclosure">
+                </svg>
+
+            </div>
+
+            <div class="visualization">
+                <h3>The Area Function</h3>
+
+                <svg id="areaGraph"
+                     viewBox="0 0 400 400"
+                     role="img"
+                     aria-label="Area as a function of length">
+                </svg>
+
+            </div>
+
+        </div>
+
+        <p style="color:#64748b; text-align:center;">
+            Observe how the area changes while the
+            perimeter remains constant.
+        </p>
+
+        <button onclick="resetActivity()">
+            Reset Exploration
+        </button>
+
+    </div>
+
+    <div class="card">
+        <h2>Questions to Explore</h2>
+
+        <ol>
+            <li>
+                What happens to the width as you
+                increase the length?
+            </li>
+
+            <li>
+                What happens to the area as the length
+                increases from 1 meter to 49 meters?
+            </li>
+
+            <li>
+                Can two different lengths produce
+                exactly the same area? Why?
+            </li>
+
+            <li>
+                What dimensions appear to produce
+                the greatest possible area?
+            </li>
+
+            <li>
+                What do you notice about the slope
+                of the area graph at its highest point?
+            </li>
+
+            <li>
+                How could you use calculus to prove
+                that your conjecture is correct?
+            </li>
+        </ol>
+    </div>
+
+    <footer>
+        Math Explorations · Humanity's Language
+        for Understanding Change
+    </footer>
+
+</main>
+
+<script>
+
+const slider = document.getElementById("lengthSlider");
+const enclosure = document.getElementById("enclosure");
+const graph = document.getElementById("areaGraph");
+
+function format(value) {
+    return Number(value.toFixed(2)).toString();
+}
+
+function update() {
+
+    const length = Number(slider.value);
+    const width = 50 - length;
+    const area = length * width;
+
+    document.getElementById("length").textContent =
+        format(length) + " m";
+
+    document.getElementById("width").textContent =
+        format(width) + " m";
+
+    document.getElementById("perimeter").textContent =
+        "100 m";
+
+    document.getElementById("area").textContent =
+        format(area) + " m²";
+
+    drawEnclosure(length, width);
+    drawGraph(length, area);
+}
+
+function drawEnclosure(length, width) {
+
+    const scale = 6;
+    const w = length * scale;
+    const h = width * scale;
+
+    const x = 200 - w / 2;
+    const y = 190 - h / 2;
+
+    let content = `
+        <rect
+            x="${x}"
+            y="${y}"
+            width="${w}"
+            height="${h}"
+            fill="#dcebcf"
+            stroke="#8b7355"
+            stroke-width="4"
+        />
+    `;
+
+    // Fence posts along horizontal sides
+    const horizontalPosts = Math.ceil(length / 3);
+
+    for (let i = 0; i <= horizontalPosts; i++) {
+
+        const px = x + w * i / horizontalPosts;
+
+        content += `
+            <circle cx="${px}" cy="${y}"
+                r="3.5" fill="#8b7355"/>
+            <circle cx="${px}" cy="${y+h}"
+                r="3.5" fill="#8b7355"/>
+        `;
+    }
+
+    // Fence posts along vertical sides
+    const verticalPosts = Math.ceil(width / 3);
+
+    for (let i = 1; i < verticalPosts; i++) {
+
+        const py = y + h * i / verticalPosts;
+
+        content += `
+            <circle cx="${x}" cy="${py}"
+                r="3.5" fill="#8b7355"/>
+            <circle cx="${x+w}" cy="${py}"
+                r="3.5" fill="#8b7355"/>
+        `;
+    }
+
+    // Dimension labels
+    content += `
+        <text x="200" y="${y-14}"
+            text-anchor="middle"
+            font-size="16" fill="#243447">
+            ${format(length)} m
+        </text>
+
+        <text x="${x+w+14}" y="190"
+            text-anchor="middle"
+            font-size="16" fill="#243447"
+            transform="rotate(-90 ${x+w+14} 190)">
+            ${format(width)} m
+        </text>
+
+        <text x="200" y="375"
+            text-anchor="middle"
+            font-size="15" fill="#64748b">
+            Total fencing: 100 meters
+        </text>
+    `;
+
+    enclosure.innerHTML = content;
+}
+
+function drawGraph(length, area) {
+
+    const left = 60;
+    const bottom = 340;
+    const plotWidth = 310;
+    const plotHeight = 290;
+
+    function X(x) {
+        return left + x / 50 * plotWidth;
+    }
+
+    function Y(y) {
+        return bottom - y / 700 * plotHeight;
+    }
+
+    let content = "";
+
+    // Vertical grid lines
+    for (let x = 0; x <= 50; x += 10) {
+
+        content += `
+            <line x1="${X(x)}" y1="${Y(700)}"
+                x2="${X(x)}" y2="${bottom}"
+                stroke="#e2e8f0"/>
+
+            <text x="${X(x)}" y="${bottom+20}"
+                text-anchor="middle"
+                font-size="12" fill="#64748b">
+                ${x}
+            </text>
+        `;
+    }
+
+    // Horizontal grid lines
+    for (let y = 0; y <= 700; y += 100) {
+
+        content += `
+            <line x1="${left}" y1="${Y(y)}"
+                x2="${X(50)}" y2="${Y(y)}"
+                stroke="#e2e8f0"/>
+
+            <text x="${left-10}" y="${Y(y)+4}"
+                text-anchor="end"
+                font-size="12" fill="#64748b">
+                ${y}
+            </text>
+        `;
+    }
+
+    // Coordinate axes
+    content += `
+        <line x1="${left}" y1="${Y(700)-10}"
+            x2="${left}" y2="${bottom}"
+            stroke="#243447" stroke-width="1.5"/>
+
+        <line x1="${left}" y1="${bottom}"
+            x2="${X(50)+10}" y2="${bottom}"
+            stroke="#243447" stroke-width="1.5"/>
+
+        <text x="215" y="390"
+            text-anchor="middle"
+            font-size="14" fill="#243447">
+            Length (meters)
+        </text>
+
+        <text x="16" y="195"
+            text-anchor="middle"
+            font-size="14" fill="#243447"
+            transform="rotate(-90 16 195)">
+            Area (square meters)
+        </text>
+    `;
+
+    // Area function
+    let path = "";
+
+    for (let x = 0; x <= 50; x += 0.25) {
+
+        const y = x * (50 - x);
+
+        path += (x === 0 ? "M" : "L")
+            + X(x) + " " + Y(y) + " ";
+    }
+
+    content += `
+        <path d="${path}"
+            fill="none"
+            stroke="#2563eb"
+            stroke-width="3"
+        />
+    `;
+
+    // Moving point and dashed guides
+    content += `
+        <line x1="${X(length)}" y1="${bottom}"
+            x2="${X(length)}" y2="${Y(area)}"
+            stroke="#2563eb"
+            stroke-dasharray="5 5"/>
+
+        <line x1="${left}" y1="${Y(area)}"
+            x2="${X(length)}" y2="${Y(area)}"
+            stroke="#2563eb"
+            stroke-dasharray="5 5"/>
+
+        <circle cx="${X(length)}"
+            cy="${Y(area)}"
+            r="6"
+            fill="#2563eb"
+            stroke="white"
+            stroke-width="2"
+        />
+
+        <text x="${X(length)}"
+            y="${Y(area)-14}"
+            text-anchor="${length > 40 ? "end" :
+                         length < 10 ? "start" : "middle"}"
+            font-size="13"
+            font-weight="bold"
+            fill="#2563eb">
+            (${format(length)}, ${format(area)})
+        </text>
+    `;
+
+    graph.innerHTML = content;
+}
+
+function resetActivity() {
+    slider.value = 15;
+    update();
+}
+
+slider.addEventListener("input", update);
+
+update();
+
+</script>
+
+</body>
+</html>
