@@ -1,0 +1,1095 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>From Pythagoras to the Law of Cosines</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f8fafc;
+        color: #243447;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .home-link {
+        color: #2563eb;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .home-link:hover {
+        text-decoration: underline;
+    }
+
+    .eyebrow {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        color: #64748b;
+        margin-top: 20px;
+        text-transform: uppercase;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin: 8px 0 10px;
+    }
+
+    .subtitle {
+        color: #64748b;
+        line-height: 1.5;
+        margin-bottom: 18px;
+    }
+
+    .card {
+        background: white;
+        border: 1px solid #dce2e8;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 18px;
+    }
+
+    .slider-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+    }
+
+    #angleDisplay {
+        font-size: 26px;
+        color: #2563eb;
+    }
+
+    input[type="range"] {
+        width: 100%;
+        accent-color: #2563eb;
+        cursor: pointer;
+        margin: 12px 0 4px;
+    }
+
+    .slider-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        gap: 24px;
+        align-items: center;
+        margin-top: 12px;
+    }
+
+    .diagram {
+        min-width: 0;
+    }
+
+    #geometry {
+        display: block;
+        width: 100%;
+        max-height: 540px;
+    }
+
+    .measurements {
+        min-width: 0;
+        font-size: 14px;
+    }
+
+    .measurement-group {
+        margin-bottom: 12px;
+    }
+
+    .group-title {
+        font-size: 12px;
+        font-weight: bold;
+        color: #64748b;
+        margin-bottom: 5px;
+    }
+
+    .measurement {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #f1f5f9;
+        border-radius: 5px;
+        padding: 6px 9px;
+        margin-bottom: 3px;
+    }
+
+    .swatch {
+        width: 11px;
+        height: 11px;
+        border-radius: 2px;
+        flex-shrink: 0;
+    }
+
+    .value {
+        margin-left: auto;
+        font-weight: bold;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #dce2e8;
+        padding-top: 10px;
+        font-weight: bold;
+    }
+
+    #totalArea {
+        font-size: 24px;
+    }
+
+    .units {
+        color: #64748b;
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 22px;
+        border-top: 1px solid #dce2e8;
+        padding-top: 16px;
+        margin-top: 14px;
+    }
+
+    .controls label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: #2563eb;
+        cursor: pointer;
+    }
+
+    button {
+        border: 1px solid #cbd5e1;
+        background: white;
+        color: #243447;
+        border-radius: 6px;
+        padding: 8px 16px;
+        cursor: pointer;
+        font-size: 13px;
+        margin-left: auto;
+    }
+
+    button:hover {
+        background: #f1f5f9;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    @media (max-width: 700px) {
+        body {
+            padding: 10px;
+        }
+
+        .card {
+            padding: 14px;
+        }
+
+        h1 {
+            font-size: 23px;
+        }
+
+        .workspace {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        #geometry {
+            max-height: 430px;
+        }
+
+        button {
+            margin-left: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="home-link" href="../index.html">
+        ← Back to Math Explorations
+    </a>
+
+    <div class="eyebrow">
+        Trigonometry · Geometric Explorations
+    </div>
+
+    <h1>From Pythagoras to the Law of Cosines</h1>
+
+    <p class="subtitle">
+        Explore how the areas of the squares constructed
+        on the sides of a triangle change as the included
+        angle changes.
+    </p>
+
+    <div class="card">
+
+        <div class="slider-header">
+            <span>Included angle θ</span>
+            <span id="angleDisplay">90°</span>
+        </div>
+
+        <input
+            type="range"
+            id="angleSlider"
+            min="60"
+            max="90"
+            step="1"
+            value="90"
+            aria-label="Included angle in degrees"
+        >
+
+        <div class="slider-labels">
+            <span>60°</span>
+            <span>75°</span>
+            <span>90°</span>
+        </div>
+
+        <div class="workspace">
+
+            <div class="diagram">
+                <svg
+                    id="geometry"
+                    viewBox="-7.5 -15.5 23 25"
+                    xmlns="http://www.w3.org/2000/svg"
+                    role="img"
+                    aria-label="Triangle with squares and geometric area constructions"
+                ></svg>
+            </div>
+
+            <div class="measurements">
+
+                <div class="measurement-group">
+                    <div class="group-title">
+                        Original squares
+                    </div>
+
+                    <div class="measurement">
+                        <span class="swatch"
+                              style="background:#d98c7d"></span>
+                        Red square
+                        <span class="value">36</span>
+                    </div>
+
+                    <div class="measurement">
+                        <span class="swatch"
+                              style="background:#8bb67e"></span>
+                        Green square
+                        <span class="value">64</span>
+                    </div>
+                </div>
+
+                <div class="measurement-group">
+                    <div class="group-title">
+                        Rectangles within c²
+                    </div>
+
+                    <div class="measurement">
+                        <span class="swatch"
+                              style="background:#d98c7d"></span>
+                        Red rectangle
+                        <span class="value" id="redArea">36</span>
+                    </div>
+
+                    <div class="measurement">
+                        <span class="swatch"
+                              style="background:#8bb67e"></span>
+                        Green rectangle
+                        <span class="value" id="greenArea">64</span>
+                    </div>
+                </div>
+
+                <div id="parallelogramGroup"
+                     class="measurement-group hidden">
+
+                    <div class="group-title">
+                        Parallelograms
+                    </div>
+
+                    <div id="orangeRow"
+                         class="measurement hidden">
+                        <span class="swatch"
+                              style="background:#f1a34e"></span>
+                        Orange
+                        <span class="value" id="orangeArea">36</span>
+                    </div>
+
+                    <div id="purpleRow"
+                         class="measurement hidden">
+                        <span class="swatch"
+                              style="background:#9375c5"></span>
+                        Purple
+                        <span class="value" id="purpleArea">36</span>
+                    </div>
+                </div>
+
+                <div id="correctionGroup"
+                     class="measurement-group hidden">
+
+                    <div class="group-title">
+                        Correction rectangles
+                    </div>
+
+                    <div class="measurement">
+                        <span class="swatch"
+                              style="background:#f8df58"></span>
+                        Yellow rectangle
+                        <span class="value" id="yellowArea">0</span>
+                    </div>
+
+                    <div class="measurement">
+                        <span class="swatch"
+                              style="background:#70a5dc"></span>
+                        Blue rectangle
+                        <span class="value" id="blueArea">0</span>
+                    </div>
+                </div>
+
+                <div class="total">
+                    <span>Total c²</span>
+                    <span id="totalArea">100</span>
+                </div>
+
+                <div class="units">
+                    All areas in square units.
+                </div>
+
+            </div>
+        </div>
+
+        <div class="controls">
+
+            <label>
+                <input type="checkbox" id="showOrange">
+                <span class="swatch"
+                      style="background:#f1a34e"></span>
+                Orange parallelogram
+            </label>
+
+            <label>
+                <input type="checkbox" id="showPurple">
+                <span class="swatch"
+                      style="background:#9375c5"></span>
+                Purple parallelogram
+            </label>
+
+            <label>
+                <input type="checkbox" id="showCorrections">
+                <span class="swatch"
+                      style="background:#f8df58"></span>
+                <span class="swatch"
+                      style="background:#70a5dc"></span>
+                Correction rectangles
+            </label>
+
+            <button id="resetButton">Reset</button>
+
+        </div>
+    </div>
+</div>
+
+<script>
+
+// ---------------------------------------------
+// Configuration
+// ---------------------------------------------
+
+const a = 8;
+const b = 6;
+
+const colors = {
+    red: "#d98c7d",
+    redStroke: "#b56555",
+    redText: "#ac5546",
+
+    green: "#8bb67e",
+    greenStroke: "#58834b",
+    greenText: "#47733e",
+
+    orange: "#f1a34e",
+    orangeStroke: "#c77c25",
+
+    purple: "#9375c5",
+    purpleStroke: "#7654a7",
+
+    yellow: "#f8df58",
+    yellowStroke: "#b49a19",
+    yellowText: "#786400",
+
+    blue: "#70a5dc",
+    blueStroke: "#487caf",
+    blueText: "#254f83",
+
+    triangle: "#41658c",
+    text: "#243447"
+};
+
+const slider = document.getElementById("angleSlider");
+const orangeCheckbox = document.getElementById("showOrange");
+const purpleCheckbox = document.getElementById("showPurple");
+const correctionCheckbox =
+    document.getElementById("showCorrections");
+
+const svg = document.getElementById("geometry");
+
+
+// ---------------------------------------------
+// Geometry helpers
+// ---------------------------------------------
+
+function add(p, q) {
+    return [p[0] + q[0], p[1] + q[1]];
+}
+
+function subtract(p, q) {
+    return [p[0] - q[0], p[1] - q[1]];
+}
+
+function multiply(p, k) {
+    return [p[0] * k, p[1] * k];
+}
+
+function center(points) {
+    return [
+        points.reduce((sum, p) => sum + p[0], 0)
+            / points.length,
+
+        points.reduce((sum, p) => sum + p[1], 0)
+            / points.length
+    ];
+}
+
+function pointString(points) {
+    return points.map(p => p.join(",")).join(" ");
+}
+
+function format(value) {
+    return Number(value.toFixed(2)).toString();
+}
+
+
+// ---------------------------------------------
+// SVG drawing helpers
+// ---------------------------------------------
+
+function polygon(points, fill, stroke, opacity = 0.4) {
+    return `
+        <polygon
+            points="${pointString(points)}"
+            fill="${fill}"
+            fill-opacity="${opacity}"
+            stroke="${stroke}"
+            stroke-width="0.08"
+            stroke-linejoin="round"
+        />
+    `;
+}
+
+function line(p, q, color, width = 0.06, dashed = false) {
+    return `
+        <line
+            x1="${p[0]}" y1="${p[1]}"
+            x2="${q[0]}" y2="${q[1]}"
+            stroke="${color}"
+            stroke-width="${width}"
+            ${dashed ? 'stroke-dasharray="0.2 0.16"' : ""}
+        />
+    `;
+}
+
+function label(
+    position,
+    content,
+    color = colors.text,
+    size = 0.65,
+    rotation = 0,
+    bold = false,
+    anchor = "middle"
+) {
+    const [x, y] = position;
+
+    return `
+        <text
+            x="${x}"
+            y="${y}"
+            fill="${color}"
+            font-size="${size}"
+            font-family="Arial, sans-serif"
+            font-weight="${bold ? "bold" : "normal"}"
+            text-anchor="${anchor}"
+            dominant-baseline="middle"
+            transform="rotate(${rotation} ${x} ${y})"
+        >${content}</text>
+    `;
+}
+
+function vertex(point, name, offset) {
+    return `
+        <circle
+            cx="${point[0]}"
+            cy="${point[1]}"
+            r="0.12"
+            fill="${colors.triangle}"
+        />
+        ${label(add(point, offset), name)}
+    `;
+}
+
+
+// ---------------------------------------------
+// Main update function
+// ---------------------------------------------
+
+function update() {
+
+    const theta = Number(slider.value);
+    const radians = theta * Math.PI / 180;
+
+    const cos = theta === 90 ? 0 : Math.cos(radians);
+    const sin = Math.sin(radians);
+
+    const showOrange = orangeCheckbox.checked;
+    const showPurple = purpleCheckbox.checked;
+    const showCorrections = correctionCheckbox.checked;
+
+    // Triangle vertices.
+    // SVG coordinates increase downward.
+
+    const C = [0, 0];
+    const B = [a, 0];
+    const A = [b * cos, -b * sin];
+
+    // Outward perpendicular vectors for the squares.
+
+    const U = [A[1], -A[0]];
+    const V = [-A[1], A[0] - a];
+    const W = [0, a];
+
+    // Areas.
+
+    const correctionArea = a * b * cos;
+
+    const redArea = b * b - correctionArea;
+    const greenArea = a * a - correctionArea;
+
+    const cSquared =
+        a * a + b * b - 2 * a * b * cos;
+
+    // F is the perpendicular projection of C onto AB.
+    // G extends this perpendicular through the c-square.
+
+    const F = add(
+        A,
+        multiply(subtract(B, A), redArea / cSquared)
+    );
+
+    const G = add(F, V);
+
+    // Projections used for the correction rectangles.
+
+    const E = multiply(A, a * cos / b);
+    const D = [b * cos, 0];
+
+    // Original squares.
+
+    const redSquare = [
+        C,
+        A,
+        add(A, U),
+        U
+    ];
+
+    const greenSquare = [
+        C,
+        B,
+        add(B, W),
+        W
+    ];
+
+    // Red and green rectangles within the c-square.
+
+    const redLargeRectangle = [
+        A,
+        F,
+        G,
+        add(A, V)
+    ];
+
+    const greenLargeRectangle = [
+        F,
+        B,
+        add(B, V),
+        G
+    ];
+
+    // Orange and purple parallelograms.
+
+    const orangeParallelogram = [
+        A,
+        add(A, U),
+        add(B, U),
+        B
+    ];
+
+    const purpleParallelogram = [
+        A,
+        add(A, V),
+        add(C, V),
+        C
+    ];
+
+    // Correction rectangles.
+
+    const yellowRectangle = [
+        C,
+        E,
+        add(E, U),
+        U
+    ];
+
+    const blueRectangle = [
+        C,
+        D,
+        add(D, W),
+        W
+    ];
+
+    // Remaining portions of the original squares.
+
+    const redRemaining = [
+        E,
+        A,
+        add(A, U),
+        add(E, U)
+    ];
+
+    const greenRemaining = [
+        D,
+        B,
+        add(B, W),
+        add(D, W)
+    ];
+
+
+    // -----------------------------------------
+    // Draw the four original colored regions
+    // -----------------------------------------
+
+    let drawing = "";
+
+    drawing += polygon(
+        greenSquare,
+        colors.green,
+        colors.greenStroke,
+        0.35
+    );
+
+    drawing += polygon(
+        redSquare,
+        colors.red,
+        colors.redStroke,
+        0.35
+    );
+
+    drawing += polygon(
+        redLargeRectangle,
+        colors.red,
+        colors.redStroke,
+        0.4
+    );
+
+    drawing += polygon(
+        greenLargeRectangle,
+        colors.green,
+        colors.greenStroke,
+        0.4
+    );
+
+
+    // -----------------------------------------
+    // Optional parallelograms
+    // -----------------------------------------
+
+    if (showOrange) {
+        drawing += polygon(
+            orangeParallelogram,
+            colors.orange,
+            colors.orangeStroke,
+            0.48
+        );
+    }
+
+    if (showPurple) {
+        drawing += polygon(
+            purpleParallelogram,
+            colors.purple,
+            colors.purpleStroke,
+            0.48
+        );
+    }
+
+
+    // -----------------------------------------
+    // Optional correction rectangles
+    // -----------------------------------------
+
+    if (showCorrections && theta !== 90) {
+
+        drawing += polygon(
+            blueRectangle,
+            colors.blue,
+            colors.blueStroke,
+            0.8
+        );
+
+        drawing += polygon(
+            yellowRectangle,
+            colors.yellow,
+            colors.yellowStroke,
+            0.85
+        );
+    }
+
+
+    // -----------------------------------------
+    // Construction lines
+    // -----------------------------------------
+
+    drawing += line(C, F, colors.text, 0.06, true);
+    drawing += line(F, G, colors.text, 0.06, true);
+
+    drawing += line(A, D, colors.text, 0.06, true);
+    drawing += line(B, E, colors.text, 0.06, true);
+
+
+    // -----------------------------------------
+    // Triangle outline
+    // -----------------------------------------
+
+    drawing += `
+        <polygon
+            points="${pointString([C, A, B])}"
+            fill="none"
+            stroke="${colors.triangle}"
+            stroke-width="0.16"
+            stroke-linejoin="round"
+        />
+    `;
+
+
+    // -----------------------------------------
+    // Included angle
+    // -----------------------------------------
+
+    drawing += `
+        <path
+            d="M 1 0 A 1 1 0 0 0 ${cos} ${-sin}"
+            fill="none"
+            stroke="${colors.text}"
+            stroke-width="0.07"
+        />
+    `;
+
+    drawing += label(
+        [
+            1.65 * Math.cos(radians / 2),
+            -1.65 * Math.sin(radians / 2)
+        ],
+        theta + "°",
+        colors.text,
+        0.6
+    );
+
+    if (theta === 90) {
+        drawing += `
+            <path
+                d="M 0.45 0 V -0.45 H 0"
+                fill="none"
+                stroke="${colors.text}"
+                stroke-width="0.07"
+            />
+        `;
+    }
+
+
+    // -----------------------------------------
+    // Vertex labels
+    // -----------------------------------------
+
+    drawing += vertex(A, "A", [0, -0.4]);
+    drawing += vertex(B, "B", [0.35, 0.35]);
+    drawing += vertex(C, "C", [-0.4, 0.35]);
+
+
+    // -----------------------------------------
+    // Side length labels
+    // -----------------------------------------
+
+    drawing += label(
+        [a / 2, -0.35],
+        "a = " + a,
+        colors.text,
+        0.6
+    );
+
+    drawing += label(
+        [A[0] / 2 - 0.45, A[1] / 2],
+        "b = " + b,
+        colors.text,
+        0.6,
+        0,
+        false,
+        "end"
+    );
+
+
+    // -----------------------------------------
+    // Area labels inside the original squares
+    // -----------------------------------------
+
+    if (showCorrections && theta !== 90) {
+
+        // Label the remaining red and green areas.
+
+        drawing += label(
+            center(redRemaining),
+            format(redArea),
+            colors.redText,
+            0.8,
+            0,
+            true
+        );
+
+        drawing += label(
+            center(greenRemaining),
+            format(greenArea),
+            colors.greenText,
+            0.8,
+            0,
+            true
+        );
+
+        // Label the yellow and blue correction areas.
+        // Rotate labels to fit the narrow rectangles.
+
+        if (correctionArea >= 6) {
+
+            drawing += label(
+                center(yellowRectangle),
+                format(correctionArea),
+                colors.yellowText,
+                0.72,
+                90 - theta,
+                true
+            );
+
+            drawing += label(
+                center(blueRectangle),
+                format(correctionArea),
+                colors.blueText,
+                0.72,
+                -90,
+                true
+            );
+
+        } else {
+
+            // Near 90 degrees, the correction rectangles
+            // become too narrow to contain their labels.
+
+            const yellowLabelPosition = [-6.5, 1.8];
+            const blueLabelPosition = [-1.5, 5.5];
+
+            drawing += line(
+                center(yellowRectangle),
+                [-6.5, 1.2],
+                colors.yellowStroke
+            );
+
+            drawing += label(
+                yellowLabelPosition,
+                format(correctionArea),
+                colors.yellowText,
+                0.65
+            );
+
+            drawing += line(
+                center(blueRectangle),
+                [-1.4, 5],
+                colors.blueStroke
+            );
+
+            drawing += label(
+                blueLabelPosition,
+                format(correctionArea),
+                colors.blueText,
+                0.65,
+                0,
+                false,
+                "end"
+            );
+        }
+
+    } else {
+
+        // When corrections are hidden, show the
+        // entire area of each original square.
+
+        drawing += label(
+            center(redSquare),
+            "b² = " + b * b,
+            colors.redText,
+            0.85
+        );
+
+        drawing += label(
+            center(greenSquare),
+            "a² = " + a * a,
+            colors.greenText,
+            0.85
+        );
+    }
+
+
+    // -----------------------------------------
+    // Area labels inside the c-square
+    // -----------------------------------------
+
+    drawing += label(
+        center(redLargeRectangle),
+        format(redArea),
+        colors.redText,
+        0.75
+    );
+
+    drawing += label(
+        center(greenLargeRectangle),
+        format(greenArea),
+        colors.greenText,
+        0.75
+    );
+
+
+    // -----------------------------------------
+    // Display the completed diagram
+    // -----------------------------------------
+
+    svg.innerHTML = drawing;
+
+
+    // -----------------------------------------
+    // Update the area measurement panel
+    // -----------------------------------------
+
+    document.getElementById("angleDisplay").textContent =
+        theta + "°";
+
+    document.getElementById("redArea").textContent =
+        format(redArea);
+
+    document.getElementById("greenArea").textContent =
+        format(greenArea);
+
+    document.getElementById("orangeArea").textContent =
+        format(redArea);
+
+    document.getElementById("purpleArea").textContent =
+        format(redArea);
+
+    document.getElementById("yellowArea").textContent =
+        format(correctionArea);
+
+    document.getElementById("blueArea").textContent =
+        format(correctionArea);
+
+    document.getElementById("totalArea").textContent =
+        format(cSquared);
+
+
+    // -----------------------------------------
+    // Show only the selected area measurements
+    // -----------------------------------------
+
+    document.getElementById("parallelogramGroup")
+        .classList.toggle(
+            "hidden",
+            !(showOrange || showPurple)
+        );
+
+    document.getElementById("orangeRow")
+        .classList.toggle("hidden", !showOrange);
+
+    document.getElementById("purpleRow")
+        .classList.toggle("hidden", !showPurple);
+
+    document.getElementById("correctionGroup")
+        .classList.toggle("hidden", !showCorrections);
+}
+
+
+// ---------------------------------------------
+// Event listeners
+// ---------------------------------------------
+
+slider.addEventListener("input", update);
+
+orangeCheckbox.addEventListener("change", update);
+purpleCheckbox.addEventListener("change", update);
+correctionCheckbox.addEventListener("change", update);
+
+document.getElementById("resetButton")
+    .addEventListener("click", function () {
+
+        slider.value = 90;
+
+        orangeCheckbox.checked = false;
+        purpleCheckbox.checked = false;
+        correctionCheckbox.checked = false;
+
+        update();
+    });
+
+
+// Initial rendering.
+
+update();
+
+</script>
+
+</body>
+</html>
