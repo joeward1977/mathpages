@@ -1,0 +1,1365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Law of Cosines: Obtuse Triangles</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f8fafc;
+        color: #243447;
+        margin: 0;
+        padding: 16px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .home-link {
+        color: #2563eb;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .home-link:hover {
+        text-decoration: underline;
+    }
+
+    .eyebrow {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        color: #64748b;
+        margin-top: 14px;
+        text-transform: uppercase;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin: 6px 0 12px;
+    }
+
+    .card {
+        background: white;
+        border: 1px solid #dce2e8;
+        border-radius: 12px;
+        padding: 16px;
+    }
+
+    .slider-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+    }
+
+    #angleDisplay {
+        font-size: 24px;
+        color: #2563eb;
+    }
+
+    input[type="range"] {
+        width: 100%;
+        accent-color: #2563eb;
+        cursor: pointer;
+        margin: 8px 0 3px;
+    }
+
+    .slider-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #64748b;
+    }
+
+    /* Two-thirds diagram, one-third measurements */
+
+    .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: center;
+        margin-top: 8px;
+    }
+
+    .diagram {
+        min-width: 0;
+    }
+
+    #geometry {
+        display: block;
+        width: 100%;
+        height: clamp(320px, 55vh, 600px);
+    }
+
+    .measurements {
+        min-width: 0;
+        font-size: 14px;
+    }
+
+    .measurement-group {
+        margin-bottom: 10px;
+    }
+
+    .group-title {
+        font-size: 12px;
+        font-weight: bold;
+        color: #64748b;
+        margin-bottom: 5px;
+    }
+
+    .measurement {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #f1f5f9;
+        border-radius: 5px;
+        padding: 5px 8px;
+        margin-bottom: 3px;
+    }
+
+    .swatch {
+        width: 11px;
+        height: 11px;
+        border-radius: 2px;
+        flex-shrink: 0;
+    }
+
+    .value {
+        margin-left: auto;
+        font-weight: bold;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .total {
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #dce2e8;
+        padding-top: 7px;
+        margin-top: 6px;
+        font-weight: bold;
+    }
+
+    .units {
+        font-size: 11px;
+        color: #64748b;
+    }
+
+    .expand-button {
+        width: 100%;
+        background: #2563eb;
+        color: white;
+        border: 1px solid #2563eb;
+        border-radius: 7px;
+        padding: 9px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 8px;
+    }
+
+    .expand-button:hover {
+        background: #1d4ed8;
+    }
+
+    .expand-button.active {
+        background: white;
+        color: #2563eb;
+    }
+
+    .equation {
+        text-align: center;
+        font-size: 21px;
+        font-weight: bold;
+        padding: 9px;
+        color: #243447;
+    }
+
+    .controls {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px 16px;
+        border-top: 1px solid #dce2e8;
+        padding-top: 12px;
+        margin-top: 10px;
+    }
+
+    .controls label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: #2563eb;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .reset-row {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 10px;
+    }
+
+    .reset-button {
+        border: 1px solid #cbd5e1;
+        background: white;
+        color: #243447;
+        border-radius: 6px;
+        padding: 6px 16px;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .reset-button:hover {
+        background: #f1f5f9;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    @media (max-width: 700px) {
+
+        body {
+            padding: 10px;
+        }
+
+        h1 {
+            font-size: 23px;
+        }
+
+        .card {
+            padding: 12px;
+        }
+
+        .workspace {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        #geometry {
+            height: 400px;
+        }
+
+        .controls {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-height: 800px) and (min-width: 701px) {
+
+        body {
+            padding: 10px;
+        }
+
+        .eyebrow {
+            margin-top: 8px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .card {
+            padding: 12px;
+        }
+
+        #geometry {
+            height: clamp(300px, 49vh, 450px);
+        }
+
+        .controls {
+            gap: 6px 12px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="home-link" href="../index.html">
+        ← Back to Math Explorations
+    </a>
+
+    <div class="eyebrow">
+        Trigonometry · Geometric Explorations
+    </div>
+
+    <h1>The Law of Cosines: Obtuse Triangles</h1>
+
+    <div class="card">
+
+        <!-- Angle slider -->
+
+        <div class="slider-header">
+            <span>Included angle θ</span>
+            <span id="angleDisplay">125°</span>
+        </div>
+
+        <input
+            type="range"
+            id="angleSlider"
+            min="90"
+            max="150"
+            step="1"
+            value="125"
+            aria-label="Included angle in degrees"
+        >
+
+        <div class="slider-labels">
+            <span>90°</span>
+            <span>120°</span>
+            <span>150°</span>
+        </div>
+
+
+        <!-- Diagram and area measurements -->
+
+        <div class="workspace">
+
+            <div class="diagram">
+                <svg
+                    id="geometry"
+                    xmlns="http://www.w3.org/2000/svg"
+                    role="img"
+                    aria-label="Geometric construction of the Law of Cosines for an obtuse triangle"
+                ></svg>
+            </div>
+
+            <div class="measurements">
+
+                <div class="measurement-group">
+
+                    <div class="group-title">
+                        Areas of squares
+                    </div>
+
+                    <div id="squareMeasurements"></div>
+
+                </div>
+
+                <div id="expandedGroup"
+                     class="measurement-group hidden">
+
+                    <div class="group-title">
+                        Expanded area
+                    </div>
+
+                    <div id="expandedMeasurements"></div>
+
+                    <div class="total">
+                        <span>Total</span>
+                        <span id="expandedTotal"></span>
+                    </div>
+
+                </div>
+
+                <div class="units">
+                    All areas in square units.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Algebraic expansion -->
+
+        <button id="expandButton"
+                class="expand-button"
+                aria-expanded="false">
+            Expand (a+y)²
+        </button>
+
+        <div id="equation" class="equation hidden">
+            (a + y)² = a² + 2ay + y²
+        </div>
+
+
+        <!-- Visibility controls -->
+
+        <div class="controls">
+
+            <label>
+                <input type="checkbox" id="showC" checked>
+                Square on c (c²)
+            </label>
+
+            <label>
+                <input type="checkbox" id="showOriginal" checked>
+                Original squares (a², b²)
+            </label>
+
+            <label>
+                <input type="checkbox" id="showSmall" checked>
+                Squares of △ADC
+            </label>
+
+            <label>
+                <input type="checkbox" id="showLarge" checked>
+                Other squares of △ABD
+            </label>
+
+            <label>
+                <input type="checkbox" id="showAreas" checked>
+                Area labels
+            </label>
+
+            <label>
+                <input type="checkbox" id="showSupplementary">
+                Supplementary angle
+            </label>
+
+        </div>
+
+        <div class="reset-row">
+            <button id="resetButton" class="reset-button">
+                Reset
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+
+// =============================================
+// CONFIGURATION
+// =============================================
+
+const a = 8;
+const b = 6;
+
+let expanded = false;
+
+const colors = {
+
+    red: "#e5a19c",
+    redStroke: "#c84540",
+
+    blue: "#b9cde7",
+    blueStroke: "#3879b9",
+
+    green: "#a5c9a4",
+    greenStroke: "#39844c",
+
+    lightGreen: "#c0d8c3",
+
+    yellow: "#e9d3a9",
+    yellowStroke: "#bd8a3e",
+
+    lightBlue: "#9abfe2",
+
+    triangle: "#91b6db",
+    triangleStroke: "#41658c",
+
+    vertex: "#7954a3",
+    text: "#243447"
+};
+
+const $ = id => document.getElementById(id);
+
+const slider = $("angleSlider");
+const svg = $("geometry");
+
+
+// =============================================
+// GEOMETRY HELPERS
+// =============================================
+
+function add(p, q) {
+    return [
+        p[0] + q[0],
+        p[1] + q[1]
+    ];
+}
+
+function square(p, q, v) {
+    return [
+        p,
+        q,
+        add(q, v),
+        add(p, v)
+    ];
+}
+
+function center(points) {
+    return [
+        points.reduce((s, p) => s + p[0], 0)
+            / points.length,
+
+        points.reduce((s, p) => s + p[1], 0)
+            / points.length
+    ];
+}
+
+function pointString(points) {
+    return points.map(p => p.join(",")).join(" ");
+}
+
+function format(n) {
+    return Number(n.toFixed(2)).toString();
+}
+
+
+// =============================================
+// SVG DRAWING HELPERS
+// =============================================
+
+function polygon(points, fill, stroke, opacity = 0.32) {
+
+    return `
+        <polygon
+            points="${pointString(points)}"
+            fill="${fill}"
+            fill-opacity="${opacity}"
+            stroke="${stroke}"
+            stroke-width="0.085"
+            stroke-linejoin="round"
+        />
+    `;
+}
+
+function line(p, q, color, width = 0.07) {
+
+    return `
+        <line
+            x1="${p[0]}"
+            y1="${p[1]}"
+            x2="${q[0]}"
+            y2="${q[1]}"
+            stroke="${color}"
+            stroke-width="${width}"
+        />
+    `;
+}
+
+function circle(p, radius = 0.085) {
+
+    return `
+        <circle
+            cx="${p[0]}"
+            cy="${p[1]}"
+            r="${radius}"
+            fill="${colors.vertex}"
+        />
+    `;
+}
+
+function label(
+    p,
+    content,
+    color = colors.text,
+    size = 0.7,
+    bold = false,
+    anchor = "middle"
+) {
+
+    return `
+        <text
+            x="${p[0]}"
+            y="${p[1]}"
+            fill="${color}"
+            font-size="${size}"
+            font-family="Arial, sans-serif"
+            font-weight="${bold ? "bold" : "normal"}"
+            text-anchor="${anchor}"
+            dominant-baseline="middle"
+        >${content}</text>
+    `;
+}
+
+function measurementRow(name, value, color) {
+
+    return `
+        <div class="measurement">
+            <span class="swatch"
+                  style="background:${color}">
+            </span>
+
+            <span>${name}</span>
+
+            <span class="value">
+                ${format(value)}
+            </span>
+        </div>
+    `;
+}
+
+
+// =============================================
+// MAIN UPDATE FUNCTION
+// =============================================
+
+function update() {
+
+    const theta = Number(slider.value);
+    const radians = theta * Math.PI / 180;
+
+    const y = theta === 90
+        ? 0
+        : -b * Math.cos(radians);
+
+    const x = b * Math.sin(radians);
+
+    const c = Math.hypot(a + y, x);
+
+    const showC = $("showC").checked;
+    const showOriginal = $("showOriginal").checked;
+    const showSmall = $("showSmall").checked;
+    const showLarge = $("showLarge").checked;
+    const showAreas = $("showAreas").checked;
+    const showSupplementary =
+        $("showSupplementary").checked;
+
+    const isExpanded = expanded && showLarge;
+
+
+    // -----------------------------------------
+    // Triangle vertices
+    // -----------------------------------------
+
+    const A = [-y, -x];
+    const B = [a, 0];
+    const C = [0, 0];
+    const D = [-y, 0];
+
+
+    // -----------------------------------------
+    // Six squares
+    // -----------------------------------------
+
+    const shapes = [
+
+        {
+            name: "c²",
+            area: c * c,
+            points: square(A, B, [x, -(a + y)]),
+            fill: colors.red,
+            stroke: colors.redStroke,
+            visible: showC
+        },
+
+        {
+            name: "(a+y)²",
+            area: (a + y) ** 2,
+            points: square(D, B, [0, a + y]),
+            fill: colors.blue,
+            stroke: colors.blueStroke,
+            visible: showLarge
+        },
+
+        {
+            name: "x²",
+            area: x * x,
+            points: square(A, D, [-x, 0]),
+            fill: colors.lightGreen,
+            stroke: colors.greenStroke,
+            visible: showSmall || showLarge
+        },
+
+        {
+            name: "y²",
+            area: y * y,
+            points: square(D, C, [0, y]),
+            fill: colors.yellow,
+            stroke: colors.yellowStroke,
+            visible: showSmall
+        },
+
+        {
+            name: "b²",
+            area: b * b,
+            points: square(A, C, [-x, y]),
+            fill: colors.lightBlue,
+            stroke: colors.blueStroke,
+            visible: showSmall || showOriginal
+        },
+
+        {
+            name: "a²",
+            area: a * a,
+            points: square(C, B, [0, a]),
+            fill: colors.green,
+            stroke: colors.greenStroke,
+            visible: showOriginal
+        }
+
+    ];
+
+
+    // -----------------------------------------
+    // Four components of (a+y)²
+    // -----------------------------------------
+
+    const parts = [
+
+        {
+            name: "a²",
+            area: a * a,
+            X: 0,
+            Y: 0,
+            width: a,
+            height: a,
+            fill: colors.green,
+            stroke: colors.greenStroke
+        },
+
+        {
+            name: "ay",
+            area: a * y,
+            X: -y,
+            Y: 0,
+            width: y,
+            height: a,
+            fill: colors.blue,
+            stroke: colors.blueStroke
+        },
+
+        {
+            name: "ay",
+            area: a * y,
+            X: 0,
+            Y: a,
+            width: a,
+            height: y,
+            fill: colors.blue,
+            stroke: colors.blueStroke
+        },
+
+        {
+            name: "y²",
+            area: y * y,
+            X: -y,
+            Y: a,
+            width: y,
+            height: y,
+            fill: colors.yellow,
+            stroke: colors.yellowStroke
+        }
+
+    ];
+
+
+    // -----------------------------------------
+    // Automatically fit the visible geometry
+    // -----------------------------------------
+
+    const visiblePoints = shapes
+        .filter(s => s.visible)
+        .flatMap(s => s.points)
+        .concat([A, B, C, D]);
+
+    const xmin =
+        Math.min(...visiblePoints.map(p => p[0])) - 1.5;
+
+    const xmax =
+        Math.max(...visiblePoints.map(p => p[0])) + 1.5;
+
+    const ymin =
+        Math.min(...visiblePoints.map(p => p[1])) - 1.2;
+
+    const ymax =
+        Math.max(...visiblePoints.map(p => p[1]))
+        + (isExpanded ? 2.5 : 1.5);
+
+    svg.setAttribute(
+        "viewBox",
+        `${xmin} ${ymin} ${xmax - xmin} ${ymax - ymin}`
+    );
+
+    svg.setAttribute(
+        "preserveAspectRatio",
+        "xMidYMid meet"
+    );
+
+
+    // -----------------------------------------
+    // Draw the visible squares
+    // -----------------------------------------
+
+    let drawing = "";
+
+    for (const s of shapes) {
+
+        if (!s.visible || s.area < 0.0001) {
+            continue;
+        }
+
+        drawing += polygon(
+            s.points,
+            s.fill,
+            s.stroke
+        );
+
+        for (const p of s.points) {
+            drawing += circle(p);
+        }
+    }
+
+
+    // -----------------------------------------
+    // Expanded blue square
+    // -----------------------------------------
+
+    if (isExpanded) {
+
+        for (const p of parts) {
+
+            if (p.area < 0.0001) {
+                continue;
+            }
+
+            drawing += `
+                <rect
+                    x="${p.X}"
+                    y="${p.Y}"
+                    width="${p.width}"
+                    height="${p.height}"
+                    fill="${p.fill}"
+                    fill-opacity="0.65"
+                    stroke="${p.stroke}"
+                    stroke-width="0.09"
+                />
+            `;
+
+            if (
+                showAreas &&
+                (p.name === "a²" || y >= 1.3)
+            ) {
+
+                const cx = p.X + p.width / 2;
+                const cy = p.Y + p.height / 2;
+
+                const nameSize = p.name === "a²"
+                    ? 0.85
+                    : Math.min(0.72, y * 0.32);
+
+                const valueSize = p.name === "a²"
+                    ? 0.72
+                    : Math.min(0.62, y * 0.25);
+
+                drawing += label(
+                    [cx, cy - nameSize * 0.55],
+                    p.name,
+                    p.stroke,
+                    nameSize,
+                    true
+                );
+
+                drawing += label(
+                    [cx, cy + valueSize * 0.65],
+                    format(p.area),
+                    p.stroke,
+                    valueSize
+                );
+            }
+        }
+
+        // Outer boundary.
+
+        drawing += `
+            <path
+                d="M ${-y} 0
+                   H ${a}
+                   V ${a + y}
+                   H ${-y}
+                   Z"
+                fill="none"
+                stroke="${colors.blueStroke}"
+                stroke-width="0.11"
+            />
+        `;
+
+        if (y > 0) {
+
+            // Internal partition lines.
+
+            drawing += line(
+                [0, 0],
+                [0, a + y],
+                colors.blueStroke,
+                0.09
+            );
+
+            drawing += line(
+                [-y, a],
+                [a, a],
+                colors.blueStroke,
+                0.09
+            );
+
+            // Horizontal dimensions.
+
+            drawing += label(
+                [-y / 2, a + y + 0.65],
+                "y",
+                colors.yellowStroke
+            );
+
+            drawing += label(
+                [a / 2, a + y + 0.65],
+                "a",
+                colors.greenStroke
+            );
+
+            // Vertical dimensions.
+
+            drawing += label(
+                [a + 0.6, a / 2],
+                "a",
+                colors.greenStroke
+            );
+
+            drawing += label(
+                [a + 0.6, a + y / 2],
+                "y",
+                colors.yellowStroke
+            );
+
+            // Full dimension a+y.
+
+            drawing += `
+                <path
+                    d="M ${-y} ${a + y + 1}
+                       v 0.35
+                       H ${a}
+                       v -0.35"
+                    stroke="${colors.blueStroke}"
+                    stroke-width="0.06"
+                    fill="none"
+                />
+            `;
+
+            drawing += label(
+                [(a - y) / 2, a + y + 2],
+                "a + y",
+                colors.blueStroke
+            );
+        }
+    }
+
+
+    // -----------------------------------------
+    // Original triangle ABC
+    // -----------------------------------------
+
+    drawing += polygon(
+        [A, C, B],
+        colors.triangle,
+        colors.triangleStroke,
+        0.45
+    );
+
+
+    // -----------------------------------------
+    // Altitude and extended base
+    // -----------------------------------------
+
+    drawing += line(
+        A, D,
+        colors.triangleStroke,
+        0.09
+    );
+
+    drawing += line(
+        D, C,
+        colors.triangleStroke,
+        0.09
+    );
+
+    // Right-angle marker.
+
+    drawing += `
+        <path
+            d="M ${-y} -0.5
+               h 0.5
+               V 0
+               H ${-y}
+               Z"
+            fill="#b7b7b7"
+            fill-opacity="0.4"
+            stroke="${colors.text}"
+            stroke-width="0.055"
+        />
+    `;
+
+
+    // -----------------------------------------
+    // Included angle
+    // -----------------------------------------
+
+    drawing += `
+        <path
+            d="M 0.85 0
+               A 0.85 0.85 0 0 0
+               ${0.85 * Math.cos(radians)}
+               ${-0.85 * Math.sin(radians)}"
+            fill="none"
+            stroke="${colors.text}"
+            stroke-width="0.065"
+        />
+    `;
+
+    drawing += label(
+        [
+            1.5 * Math.cos(radians / 2),
+            -1.5 * Math.sin(radians / 2)
+        ],
+        theta + "°",
+        colors.text,
+        0.55
+    );
+
+
+    // -----------------------------------------
+    // Supplementary angle
+    // -----------------------------------------
+
+    if (showSupplementary && theta > 90) {
+
+        const supplementary = Math.PI - radians;
+
+        drawing += `
+            <path
+                d="M ${Math.cos(radians)}
+                     ${-Math.sin(radians)}
+                   A 1 1 0 0 0 -1 0"
+                fill="none"
+                stroke="${colors.yellowStroke}"
+                stroke-width="0.07"
+            />
+        `;
+
+        drawing += label(
+            [
+                -2.2 * Math.cos(supplementary / 2),
+                -2.2 * Math.sin(supplementary / 2)
+            ],
+            (180 - theta) + "°",
+            colors.yellowStroke,
+            0.55
+        );
+    }
+
+
+    // -----------------------------------------
+    // Vertex labels
+    // -----------------------------------------
+
+    drawing += circle(A, 0.13);
+    drawing += circle(B, 0.13);
+    drawing += circle(C, 0.13);
+
+    drawing += label(
+        add(A, [-0.4, -0.45]),
+        "A",
+        colors.vertex,
+        0.75
+    );
+
+    drawing += label(
+        add(B, [0.5, 0.1]),
+        "B",
+        colors.vertex,
+        0.75
+    );
+
+    drawing += label(
+        add(C, [0.25, 0.65]),
+        "C",
+        colors.vertex,
+        0.75
+    );
+
+    if (theta > 90) {
+
+        drawing += circle(D, 0.13);
+
+        drawing += label(
+            add(D, [-0.5, 0.65]),
+            "D",
+            colors.vertex,
+            0.75
+        );
+    }
+
+
+    // -----------------------------------------
+    // Symbolic side-length labels
+    // -----------------------------------------
+
+    drawing += label(
+        [a / 2, 0.65],
+        "a",
+        colors.greenStroke
+    );
+
+    drawing += label(
+        [-y / 2 + 0.35, -x / 2 - 0.2],
+        "b",
+        colors.blueStroke
+    );
+
+    drawing += label(
+        [(a - y) / 2 + 0.2, -x / 2 - 0.45],
+        "c",
+        colors.redStroke
+    );
+
+    drawing += label(
+        [-y - 0.25, -x / 2],
+        "x",
+        colors.blueStroke,
+        0.7,
+        false,
+        "end"
+    );
+
+    if (theta > 90) {
+
+        drawing += label(
+            [-y / 2, -0.35],
+            "y",
+            colors.yellowStroke
+        );
+    }
+
+    if (showLarge && !isExpanded) {
+
+        drawing += label(
+            [(a - y) / 2, a + y + 0.7],
+            "a + y",
+            colors.blueStroke,
+            0.75
+        );
+    }
+
+
+    // -----------------------------------------
+    // Area labels inside the squares
+    // -----------------------------------------
+
+    if (showAreas) {
+
+        for (const s of shapes) {
+
+            if (!s.visible || s.area < 0.0001) {
+                continue;
+            }
+
+            // Expanded regions already have labels.
+
+            if (
+                isExpanded &&
+                (s.name === "(a+y)²" || s.name === "a²")
+            ) {
+                continue;
+            }
+
+            let position = center(s.points);
+            let size = 0.75;
+
+            // Move selected labels away from
+            // overlapping squares.
+
+            if (s.name === "(a+y)²") {
+
+                position = [
+                    (a - y) / 2,
+                    a + y - 0.7
+                ];
+
+            } else if (s.name === "a²") {
+
+                position = [
+                    a * 0.76,
+                    a * 0.5
+                ];
+
+            } else if (s.name === "b²") {
+
+                position = [
+                    -y / 2 - x * 0.68,
+                    -x / 2 + y * 0.68
+                ];
+
+            } else if (s.name === "y²") {
+
+                position = [
+                    -y / 2,
+                    y * 0.65
+                ];
+
+                size = Math.min(0.55, y * 0.24);
+            }
+
+            drawing += label(
+                position,
+                `${s.name} = ${format(s.area)}`,
+                s.stroke,
+                size,
+                true
+            );
+        }
+    }
+
+
+    // -----------------------------------------
+    // Render completed diagram
+    // -----------------------------------------
+
+    svg.innerHTML = drawing;
+
+
+    // -----------------------------------------
+    // Update the measurement panel
+    // -----------------------------------------
+
+    $("angleDisplay").textContent = theta + "°";
+
+    $("squareMeasurements").innerHTML = shapes
+        .filter(s => s.visible)
+        .map(s => measurementRow(
+            s.name,
+            s.area,
+            s.stroke
+        ))
+        .join("");
+
+
+    // -----------------------------------------
+    // Expanded area measurements
+    // -----------------------------------------
+
+    $("expandedGroup").classList.toggle(
+        "hidden",
+        !isExpanded
+    );
+
+    $("expandedMeasurements").innerHTML = parts
+        .map(p => measurementRow(
+            p.name,
+            p.area,
+            p.stroke
+        ))
+        .join("");
+
+    $("expandedTotal").textContent =
+        format((a + y) ** 2);
+
+
+    // -----------------------------------------
+    // Expansion button and equation
+    // -----------------------------------------
+
+    $("expandButton").textContent = isExpanded
+        ? "Collapse (a+y)²"
+        : "Expand (a+y)²";
+
+    $("expandButton").classList.toggle(
+        "active",
+        isExpanded
+    );
+
+    $("expandButton").setAttribute(
+        "aria-expanded",
+        String(isExpanded)
+    );
+
+    $("equation").classList.toggle(
+        "hidden",
+        !isExpanded
+    );
+}
+
+
+// =============================================
+// EVENT LISTENERS
+// =============================================
+
+slider.addEventListener("input", update);
+
+[
+    "showC",
+    "showOriginal",
+    "showSmall",
+    "showAreas",
+    "showSupplementary"
+
+].forEach(id => {
+
+    $(id).addEventListener("change", update);
+
+});
+
+$("showLarge").addEventListener("change", function () {
+
+    if (!this.checked) {
+        expanded = false;
+    }
+
+    update();
+});
+
+$("expandButton").addEventListener("click", function () {
+
+    expanded = !expanded;
+
+    if (expanded) {
+        $("showLarge").checked = true;
+    }
+
+    update();
+});
+
+
+// =============================================
+// RESET
+// =============================================
+
+$("resetButton").addEventListener("click", function () {
+
+    slider.value = 125;
+
+    $("showC").checked = true;
+    $("showOriginal").checked = true;
+    $("showSmall").checked = true;
+    $("showLarge").checked = true;
+    $("showAreas").checked = true;
+
+    $("showSupplementary").checked = false;
+
+    expanded = false;
+
+    update();
+});
+
+
+// Initial rendering.
+
+update();
+
+</script>
+
+</body>
+</html>
