@@ -122,8 +122,12 @@
     accent-color: var(--blue);
   }
 
-  #lengthSlider {
+  #angleSlider {
     accent-color: var(--green);
+  }
+  
+  #lengthSlider {
+    accent-color: var(--red);
   }
 
   .slider-value {
@@ -135,13 +139,13 @@
   }
 
   #angleValue {
-    color: var(--blue);
-  }
-
-  #lengthValue {
     color: var(--green);
   }
-
+  
+  #lengthValue {
+    color: var(--red);
+  }
+ 
   .diagram-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -740,18 +744,18 @@ function drawDiagram(id, kind, angle, inverse = false) {
   drawing += arc(
     0.18,
     t,
-    inverse ? GREEN : DARK,
+    GREEN,
     inverse ? 0.025 : 0.012
   );
-
+  
   drawing += text(
     0.29 * Math.cos(t / 2),
     -0.29 * Math.sin(t / 2) + 0.025,
     "θ",
-    inverse ? GREEN : DARK,
+    GREEN,
     0.13,
     "middle",
-    inverse
+    true
   );
 
   // Center A and point D.
