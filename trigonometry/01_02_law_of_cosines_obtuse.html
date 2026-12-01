@@ -311,7 +311,7 @@
 
         <div class="slider-header">
             <span>Included angle θ</span>
-            <span id="angleDisplay">125°</span>
+            <span id="angleDisplay">90°</span>
         </div>
 
         <input
@@ -320,7 +320,7 @@
             min="90"
             max="150"
             step="1"
-            value="125"
+            value="90"
             aria-label="Included angle in degrees"
         >
 
@@ -396,39 +396,39 @@
 
         <!-- Visibility controls -->
 
-        <div class="controls">
-
-            <label>
-                <input type="checkbox" id="showC" checked>
-                Square on c (c²)
-            </label>
-
-            <label>
-                <input type="checkbox" id="showOriginal" checked>
-                Original squares (a², b²)
-            </label>
-
-            <label>
-                <input type="checkbox" id="showSmall" checked>
-                Squares of △ADC
-            </label>
-
-            <label>
-                <input type="checkbox" id="showLarge" checked>
-                Other squares of △ABD
-            </label>
-
-            <label>
-                <input type="checkbox" id="showAreas" checked>
-                Area labels
-            </label>
-
-            <label>
-                <input type="checkbox" id="showSupplementary">
-                Supplementary angle
-            </label>
-
-        </div>
+      <div class="controls">
+      
+          <label>
+              <input type="checkbox" id="showC" checked>
+              Square on c (c²)
+          </label>
+      
+          <label>
+              <input type="checkbox" id="showOriginal" checked>
+              Original squares (a², b²)
+          </label>
+      
+          <label>
+              <input type="checkbox" id="showSmall">
+              Squares of △ADC
+          </label>
+      
+          <label>
+              <input type="checkbox" id="showLarge">
+              Other squares of △ABD
+          </label>
+      
+          <label>
+              <input type="checkbox" id="showAreas" checked>
+              Area labels
+          </label>
+      
+          <label>
+              <input type="checkbox" id="showSupplementary">
+              Supplementary angle
+          </label>
+      
+      </div>
 
         <div class="reset-row">
             <button id="resetButton" class="reset-button">
@@ -1339,12 +1339,12 @@ $("expandButton").addEventListener("click", function () {
 
 $("resetButton").addEventListener("click", function () {
 
-    slider.value = 125;
+    slider.value = 90;
 
     $("showC").checked = true;
     $("showOriginal").checked = true;
-    $("showSmall").checked = true;
-    $("showLarge").checked = true;
+    $("showSmall").checked = false;
+    $("showLarge").checked = false;
     $("showAreas").checked = true;
 
     $("showSupplementary").checked = false;
@@ -1353,7 +1353,6 @@ $("resetButton").addEventListener("click", function () {
 
     update();
 });
-
 
 // Initial rendering.
 
