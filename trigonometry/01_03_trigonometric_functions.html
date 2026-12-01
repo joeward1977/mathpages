@@ -1,0 +1,1004 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Geometry of Trigonometric Functions</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  :root {
+    --background: #f8fafc;
+    --text: #243447;
+    --blue: #2563a5;
+    --red: #dc2626;
+    --green: #16803c;
+    --border: #dce2e8;
+  }
+
+  body {
+    margin: 0;
+    padding: 10px 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .container {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 23px;
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 16px;
+    margin: 0;
+  }
+
+  h3 {
+    font-size: 15px;
+    margin: 3px 0;
+    text-align: center;
+  }
+
+  .header-buttons {
+    display: flex;
+    gap: 6px;
+  }
+
+  button, .home-link {
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  button:hover, .home-link:hover {
+    background: #e8eef5;
+  }
+
+  .section {
+    margin-bottom: 8px;
+    padding: 8px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .direction {
+    color: #64748b;
+    font-size: 12px;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 850px;
+    margin: 4px auto 6px;
+  }
+
+  .slider-label {
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  input[type="range"] {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    accent-color: var(--blue);
+  }
+
+  #lengthSlider {
+    accent-color: var(--green);
+  }
+
+  .slider-value {
+    min-width: 60px;
+    font-size: 19px;
+    font-weight: bold;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #angleValue {
+    color: var(--blue);
+  }
+
+  #lengthValue {
+    color: var(--green);
+  }
+
+  .diagram-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .diagram-card {
+    min-width: 0;
+    padding: 3px 6px;
+    text-align: center;
+  }
+
+  .diagram-card + .diagram-card {
+    border-left: 1px solid #e2e8f0;
+  }
+
+  .diagram {
+    width: 100%;
+    height: clamp(155px, calc((100dvh - 260px) / 2), 420px);
+    display: block;
+  }
+
+  .equations {
+    font-size: 14px;
+    line-height: 1.2;
+    min-height: 43px;
+    margin-top: 1px;
+  }
+
+  .equations p {
+    margin: 1px 0;
+  }
+
+  .length-result {
+    color: var(--red);
+    font-weight: bold;
+  }
+
+  .angle-result {
+    color: var(--green);
+    font-weight: bold;
+  }
+
+  .identity {
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  .undefined {
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 12px;
+    color: #64748b;
+    padding: 2px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .swatch {
+    width: 20px;
+    height: 4px;
+    border-radius: 2px;
+  }
+
+  .swatch.blue {
+    background: var(--blue);
+  }
+
+  .swatch.red {
+    background: var(--red);
+  }
+
+  .swatch.green {
+    background: var(--green);
+    height: 6px;
+  }
+
+  .fraction {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    line-height: 1;
+    margin: 0 2px;
+  }
+
+  .numerator {
+    border-bottom: 1px solid currentColor;
+    padding: 0 3px 2px;
+  }
+
+  .denominator {
+    padding: 2px 3px 0;
+  }
+
+  @media (max-width: 700px) {
+    body {
+      padding: 8px;
+    }
+
+    header {
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 19px;
+    }
+
+    .diagram-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .diagram-card + .diagram-card {
+      border-left: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .diagram {
+      height: 250px;
+    }
+
+    .diagram-card {
+      padding: 8px;
+    }
+
+    .direction {
+      font-size: 10px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>The Geometry of Trigonometric Functions</h1>
+
+    <div class="header-buttons">
+      <button id="resetButton">Reset</button>
+      <button id="fullscreenButton">Full Screen</button>
+      <a class="home-link" href="../index.html">Home</a>
+    </div>
+  </header>
+
+  <!-- TRIGONOMETRIC FUNCTIONS -->
+
+  <section class="section">
+
+    <div class="section-header">
+      <h2>Trigonometric Functions</h2>
+      <span class="direction">Angle → Length</span>
+    </div>
+
+    <div class="slider-row">
+      <span class="slider-label">Angle θ</span>
+
+      <input
+        id="angleSlider"
+        type="range"
+        min="5"
+        max="75"
+        step="1"
+        value="45"
+        aria-label="Angle theta">
+
+      <span id="angleValue" class="slider-value">45°</span>
+    </div>
+
+    <div class="diagram-grid">
+
+      <div class="diagram-card">
+        <h3>Tangent</h3>
+        <svg id="tanDiagram" class="diagram"></svg>
+        <div id="tanEquations" class="equations"></div>
+      </div>
+
+      <div class="diagram-card">
+        <h3>Secant</h3>
+        <svg id="secDiagram" class="diagram"></svg>
+        <div id="secEquations" class="equations"></div>
+      </div>
+
+      <div class="diagram-card">
+        <h3>Sine (½ Chord)</h3>
+        <svg id="sinDiagram" class="diagram"></svg>
+        <div id="sinEquations" class="equations"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INVERSE TRIGONOMETRIC FUNCTIONS -->
+
+  <section class="section">
+
+    <div class="section-header">
+      <h2>Inverse Trigonometric Functions</h2>
+      <span class="direction">Length → Angle</span>
+    </div>
+
+    <div class="slider-row">
+      <span class="slider-label">Length z</span>
+
+      <input
+        id="lengthSlider"
+        type="range"
+        min="0"
+        max="3"
+        step="0.05"
+        value="1"
+        aria-label="Segment length z">
+
+      <span id="lengthValue" class="slider-value">1</span>
+    </div>
+
+    <div class="diagram-grid">
+
+      <div class="diagram-card">
+        <h3>Arctangent</h3>
+        <svg id="arctanDiagram" class="diagram"></svg>
+        <div id="arctanEquations" class="equations"></div>
+      </div>
+
+      <div class="diagram-card">
+        <h3>Arcsecant</h3>
+        <svg id="arcsecDiagram" class="diagram"></svg>
+        <div id="arcsecEquations" class="equations"></div>
+      </div>
+
+      <div class="diagram-card">
+        <h3>Arcsine</h3>
+        <svg id="arcsinDiagram" class="diagram"></svg>
+        <div id="arcsinEquations" class="equations"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LEGEND -->
+
+  <div class="legend">
+
+    <div class="legend-item">
+      <span class="swatch blue"></span>
+      Radius (r = 1)
+    </div>
+
+    <div class="legend-item">
+      <span class="swatch red"></span>
+      Trigonometric Length
+    </div>
+
+    <div class="legend-item">
+      <span class="swatch green"></span>
+      Inverse Angle
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const BLUE = "#2563a5";
+const RED = "#dc2626";
+const GREEN = "#16803c";
+const GRAY = "#929292";
+const DARK = "#243447";
+
+const angleSlider = document.getElementById("angleSlider");
+const lengthSlider = document.getElementById("lengthSlider");
+
+const angleValue = document.getElementById("angleValue");
+const lengthValue = document.getElementById("lengthValue");
+
+const radius = 1;
+
+function radians(degrees) {
+  return degrees * Math.PI / 180;
+}
+
+function degrees(radians) {
+  return radians * 180 / Math.PI;
+}
+
+function format(number, digits = 3) {
+  return Number(number.toFixed(digits)).toString();
+}
+
+function line(x1, y1, x2, y2, color, width = 0.02) {
+  return `
+    <line
+      x1="${x1}" y1="${y1}"
+      x2="${x2}" y2="${y2}"
+      stroke="${color}"
+      stroke-width="${width}"
+      stroke-linecap="round"
+    />
+  `;
+}
+
+function point(x, y, label, dx = 0.07, dy = -0.07) {
+  return `
+    <circle
+      cx="${x}" cy="${y}"
+      r="0.032"
+      fill="${BLUE}"
+    />
+    ${text(x + dx, y + dy, label, BLUE, 0.12)}
+  `;
+}
+
+function text(
+  x, y, label,
+  color = DARK,
+  size = 0.13,
+  anchor = "start",
+  bold = false
+) {
+  return `
+    <text
+      x="${x}"
+      y="${y}"
+      fill="${color}"
+      font-size="${size}"
+      text-anchor="${anchor}"
+      font-family="Arial, Helvetica, sans-serif"
+      font-weight="${bold ? "bold" : "normal"}"
+    >${label}</text>
+  `;
+}
+
+function arc(radius, angle, color, width) {
+
+  if (angle < 0.00001) return "";
+
+  const x = radius * Math.cos(angle);
+  const y = -radius * Math.sin(angle);
+
+  return `
+    <path
+      d="M ${radius} 0
+         A ${radius} ${radius} 0 0 0 ${x} ${y}"
+      fill="none"
+      stroke="${color}"
+      stroke-width="${width}"
+      stroke-linecap="round"
+    />
+  `;
+}
+
+function fraction(top, bottom) {
+  return `
+    <span class="fraction">
+      <span class="numerator">${top}</span>
+      <span class="denominator">${bottom}</span>
+    </span>
+  `;
+}
+
+/* ------------------------------------------
+   DRAW A VALID TRIGONOMETRIC CONSTRUCTION
+------------------------------------------- */
+
+function drawDiagram(id, kind, angle, inverse = false) {
+
+  const svg = document.getElementById(id);
+
+  const t = radians(angle);
+  const c = Math.cos(t);
+  const s = Math.sin(t);
+
+  const h = kind === "sin" ? 0 : Math.tan(t);
+
+  const top = Math.max(1.27, h + 0.26);
+  const bottom = 1.27;
+
+  svg.setAttribute(
+    "viewBox",
+    `-1.36 ${-top} 2.82 ${top + bottom}`
+  );
+
+  svg.setAttribute(
+    "preserveAspectRatio",
+    "xMidYMid meet"
+  );
+
+  let drawing = `
+    <circle
+      cx="0" cy="0" r="${radius}"
+      fill="none"
+      stroke="${GRAY}"
+      stroke-width="0.018"
+    />
+  `;
+
+  /* ----------------------------------------
+     SINE / ARCSINE
+  ----------------------------------------- */
+
+  if (kind === "sin") {
+
+    // Horizontal reference radius.
+    drawing += line(0, 0, 1, 0, GRAY, 0.018);
+
+    // Radius AB.
+    drawing += line(0, 0, c, -s, BLUE, 0.032);
+
+    // Upper half of the chord.
+    drawing += line(c, -s, c, 0, RED, 0.038);
+
+    // Lower half of the chord.
+    drawing += line(c, 0, c, s, GRAY, 0.022);
+
+    // Right-angle marker.
+    if (c > 0.12 && s > 0.12) {
+      drawing += `
+        <path
+          d="M ${c - 0.09} 0
+             V -0.09
+             H ${c}"
+          fill="none"
+          stroke="${GRAY}"
+          stroke-width="0.012"
+        />
+      `;
+    }
+
+    // Segment labels.
+    drawing += text(
+      c + 0.08,
+      -s / 2,
+      inverse ? "z" : "y",
+      RED,
+      0.14,
+      "start",
+      true
+    );
+
+    drawing += text(
+      c / 2 - 0.09,
+      -s / 2 - 0.09,
+      "r",
+      BLUE
+    );
+
+    // Points B, C, and E.
+    drawing += point(c, -s, "B", 0.07, -0.07);
+
+    if (c > 0.06 && c < 0.94) {
+      drawing += point(c, 0, "C", -0.07, 0.17);
+    }
+
+    if (s > 0.06) {
+      drawing += point(c, s, "E", 0.07, 0.10);
+    }
+
+    // Complementary angle.
+    if (angle >= 20 && angle <= 65) {
+
+      drawing += text(
+        c - 0.09,
+        -s + 0.27,
+        "β",
+        DARK,
+        0.13,
+        "middle"
+      );
+    }
+
+  } else {
+
+    /* --------------------------------------
+       TANGENT / SECANT
+    --------------------------------------- */
+
+    // Extend the secant to the opposite side
+    // of the circle.
+    if (kind === "sec") {
+
+      drawing += line(-c, s, 0, 0, GRAY);
+
+      drawing += point(
+        -c, s, "E", -0.15, 0.14
+      );
+    }
+
+    // Horizontal radius AD.
+    drawing += line(0, 0, 1, 0, BLUE, 0.032);
+
+    // Vertical tangent segment DB.
+    drawing += line(
+      1, 0, 1, -h,
+      kind === "tan" ? RED : GRAY,
+      kind === "tan" ? 0.038 : 0.02
+    );
+
+    // Secant segment AB.
+    drawing += line(
+      0, 0, 1, -h,
+      kind === "sec" ? RED : GRAY,
+      kind === "sec" ? 0.038 : 0.02
+    );
+
+    // Right-angle marker at D.
+    if (h > 0.12) {
+      drawing += `
+        <path
+          d="M 0.9 0 V -0.1 H 1"
+          fill="none"
+          stroke="${GRAY}"
+          stroke-width="0.012"
+        />
+      `;
+    }
+
+    drawing += text(
+      0.5, 0.15, "r", BLUE, 0.13, "middle"
+    );
+
+    // Red segment label.
+    if (kind === "tan") {
+
+      drawing += text(
+        1.09, -h / 2,
+        "z", RED, 0.14, "start", true
+      );
+
+    } else {
+
+      drawing += text(
+        0.42, -h / 2 - 0.10,
+        "z", RED, 0.14, "start", true
+      );
+    }
+
+    // Point B.
+    if (h > 0.06) {
+      drawing += point(1, -h, "B", 0.07, -0.06);
+    }
+
+    // Complementary angle.
+    if (angle >= 20) {
+
+      drawing += text(
+        0.92,
+        -h + 0.30,
+        "β",
+        DARK,
+        0.13,
+        "middle"
+      );
+    }
+  }
+
+  /* ----------------------------------------
+     GREEN INVERSE ARC
+  ----------------------------------------- */
+
+  if (inverse) {
+
+    drawing += arc(1, t, GREEN, 0.065);
+
+    if (angle > 5) {
+
+      drawing += text(
+        1.17 * Math.cos(t / 2),
+        -1.17 * Math.sin(t / 2),
+        "arc",
+        GREEN,
+        0.13,
+        "middle",
+        true
+      );
+    }
+  }
+
+  /* ----------------------------------------
+     INTERIOR ANGLE THETA
+  ----------------------------------------- */
+
+  drawing += arc(
+    0.18,
+    t,
+    inverse ? GREEN : DARK,
+    inverse ? 0.025 : 0.012
+  );
+
+  drawing += text(
+    0.29 * Math.cos(t / 2),
+    -0.29 * Math.sin(t / 2) + 0.025,
+    "θ",
+    inverse ? GREEN : DARK,
+    0.13,
+    "middle",
+    inverse
+  );
+
+  // Center A and point D.
+  drawing += point(0, 0, "A", -0.15, 0.05);
+  drawing += point(1, 0, "D", 0.09, 0.13);
+
+  svg.innerHTML = drawing;
+}
+
+/* ------------------------------------------
+   DRAW AN UNDEFINED INVERSE CONSTRUCTION
+------------------------------------------- */
+
+function drawUndefined(id, kind, z) {
+
+  const svg = document.getElementById(id);
+
+  svg.setAttribute("viewBox", "-1.4 -1.3 2.8 2.6");
+
+  let drawing = `
+    <circle
+      cx="0" cy="0" r="1"
+      fill="none"
+      stroke="${GRAY}"
+      stroke-width="0.018"
+      stroke-dasharray="0.06 0.05"
+      opacity="0.6"
+    />
+  `;
+
+  drawing += line(0, 0, 1, 0, BLUE, 0.025);
+
+  drawing += text(
+    0.5, 0.15,
+    "r = 1",
+    BLUE, 0.13, "middle"
+  );
+
+  drawing += text(
+    0, -0.35,
+    "No real angle",
+    DARK, 0.15, "middle", true
+  );
+
+  drawing += text(
+    0, 0.45,
+    kind === "sec" ? "z is less than r" : "z is greater than r",
+    RED, 0.12, "middle"
+  );
+
+  drawing += text(
+    0, 0.65,
+    `z = ${format(z)}`,
+    RED, 0.13, "middle"
+  );
+
+  svg.innerHTML = drawing;
+}
+
+/* ------------------------------------------
+   UPDATE TOP ROW
+------------------------------------------- */
+
+function updateTrig() {
+
+  const theta = Number(angleSlider.value);
+  const t = radians(theta);
+
+  angleValue.textContent = theta + "°";
+
+  const tangent = radius * Math.tan(t);
+  const secant = radius / Math.cos(t);
+  const sine = radius * Math.sin(t);
+
+  drawDiagram("tanDiagram", "tan", theta);
+  drawDiagram("secDiagram", "sec", theta);
+  drawDiagram("sinDiagram", "sin", theta);
+
+  document.getElementById("tanEquations").innerHTML = `
+    <p>z = r tan θ = ${radius} tan ${theta}°</p>
+    <p class="length-result">z ≈ ${format(tangent)}</p>
+    <p class="identity">tan θ = cot β</p>
+  `;
+
+  document.getElementById("secEquations").innerHTML = `
+    <p>z = r sec θ = ${radius} sec ${theta}°</p>
+    <p class="length-result">z ≈ ${format(secant)}</p>
+    <p class="identity">sec θ = csc β</p>
+  `;
+
+  document.getElementById("sinEquations").innerHTML = `
+    <p>y = r sin θ = ${radius} sin ${theta}°</p>
+    <p class="length-result">y ≈ ${format(sine)}</p>
+    <p class="identity">sin θ = cos β</p>
+  `;
+}
+
+/* ------------------------------------------
+   UPDATE BOTTOM ROW
+------------------------------------------- */
+
+function updateInverse() {
+
+  const z = Number(lengthSlider.value);
+
+  lengthValue.textContent = format(z);
+
+  const ratio = z / radius;
+
+  /* ARCTANGENT */
+
+  const atanAngle = degrees(Math.atan(ratio));
+
+  drawDiagram(
+    "arctanDiagram",
+    "tan",
+    atanAngle,
+    true
+  );
+
+  document.getElementById("arctanEquations").innerHTML = `
+    <p>θ = arctan(${fraction("z", "r")})</p>
+    <p>θ = arctan(${fraction(format(z), radius)})</p>
+    <p class="angle-result">θ ≈ ${format(atanAngle, 2)}°</p>
+  `;
+
+  /* ARCSECANT */
+
+  if (ratio >= 1) {
+
+    const asecAngle = degrees(
+      Math.acos(1 / ratio)
+    );
+
+    drawDiagram(
+      "arcsecDiagram",
+      "sec",
+      asecAngle,
+      true
+    );
+
+    document.getElementById("arcsecEquations").innerHTML = `
+      <p>θ = arcsec(${fraction("z", "r")})</p>
+      <p>θ = arcsec(${fraction(format(z), radius)})</p>
+      <p class="angle-result">θ ≈ ${format(asecAngle, 2)}°</p>
+    `;
+
+  } else {
+
+    drawUndefined("arcsecDiagram", "sec", z);
+
+    document.getElementById("arcsecEquations").innerHTML = `
+      <p>θ = arcsec(${fraction("z", "r")})</p>
+      <p class="undefined">Undefined for z &lt; 1</p>
+      <p class="identity">Requires z ≥ r</p>
+    `;
+  }
+
+  /* ARCSINE */
+
+  if (ratio <= 1) {
+
+    const asinAngle = degrees(
+      Math.asin(ratio)
+    );
+
+    drawDiagram(
+      "arcsinDiagram",
+      "sin",
+      asinAngle,
+      true
+    );
+
+    document.getElementById("arcsinEquations").innerHTML = `
+      <p>θ = arcsin(${fraction("z", "r")})</p>
+      <p>θ = arcsin(${fraction(format(z), radius)})</p>
+      <p class="angle-result">θ ≈ ${format(asinAngle, 2)}°</p>
+    `;
+
+  } else {
+
+    drawUndefined("arcsinDiagram", "sin", z);
+
+    document.getElementById("arcsinEquations").innerHTML = `
+      <p>θ = arcsin(${fraction("z", "r")})</p>
+      <p class="undefined">Undefined for z &gt; 1</p>
+      <p class="identity">Requires z ≤ r</p>
+    `;
+  }
+}
+
+/* ------------------------------------------
+   EVENT LISTENERS
+------------------------------------------- */
+
+angleSlider.addEventListener("input", updateTrig);
+
+lengthSlider.addEventListener("input", updateInverse);
+
+document.getElementById("resetButton")
+  .addEventListener("click", function () {
+
+    angleSlider.value = 45;
+    lengthSlider.value = 1;
+
+    updateTrig();
+    updateInverse();
+  });
+
+/* FULL SCREEN */
+
+const fullscreenButton =
+  document.getElementById("fullscreenButton");
+
+if (!document.fullscreenEnabled) {
+  fullscreenButton.hidden = true;
+}
+
+fullscreenButton.addEventListener("click", async function () {
+
+  try {
+
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+
+  } catch (error) {
+    console.warn("Full screen is unavailable.", error);
+  }
+});
+
+document.addEventListener("fullscreenchange", function () {
+
+  fullscreenButton.textContent =
+    document.fullscreenElement
+      ? "Exit Full Screen"
+      : "Full Screen";
+});
+
+/* INITIALIZE */
+
+updateTrig();
+updateInverse();
+
+</script>
+
+</body>
+</html>
