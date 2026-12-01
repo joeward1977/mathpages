@@ -1,0 +1,871 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exploring Beyond the Pythagorean Theorem</title>
+
+<style>
+
+  * {
+    box-sizing: border-box;
+  }
+
+  :root {
+    --background: #f8fafc;
+    --text: #243447;
+    --border: #dce2e8;
+    --red: #b85e55;
+    --green: #39844c;
+    --blue: #3879b9;
+  }
+
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 25px;
+    margin: 0;
+  }
+
+  .subtitle {
+    color: #64748b;
+    font-size: 15px;
+    margin: 6px 0 14px;
+  }
+
+  button, .home-link {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  button:hover, .home-link:hover {
+    background: #e8eef5;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 4px;
+  }
+
+  .slider-label {
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  input[type="range"] {
+    flex: 1;
+    min-width: 0;
+    accent-color: #16803c;
+    cursor: pointer;
+  }
+
+  #angleValue {
+    color: #16803c;
+    font-size: 28px;
+    font-weight: bold;
+    min-width: 75px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slider-marks {
+    display: flex;
+    justify-content: space-between;
+    color: #64748b;
+    font-size: 12px;
+    margin: 0 90px 12px 155px;
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+
+  #diagram {
+    display: block;
+    width: 100%;
+    height: clamp(340px, 65vh, 650px);
+  }
+
+  .measurements {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .measurement-label {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+
+  .measurement-value {
+    font-size: 32px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 8px;
+  }
+
+  .bar-track {
+    display: flex;
+    height: 26px;
+    width: 100%;
+    background: #f1f5f9;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar {
+    height: 100%;
+    transition: width 0.08s linear;
+  }
+
+  .bar-green {
+    background: var(--green);
+  }
+
+  .bar-red {
+    background: var(--red);
+  }
+
+  .bar-blue {
+    background: var(--blue);
+  }
+
+  .bar-caption {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 5px;
+  }
+
+  .correction {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+  }
+
+  #correctionValue {
+    font-size: 34px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    margin: 5px 0;
+  }
+
+  #angleType {
+    font-size: 17px;
+    font-weight: bold;
+    margin: 6px 0 12px;
+  }
+
+  #comparison {
+    font-size: 23px;
+    margin: 10px 0;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 12px;
+    padding-top: 14px;
+  }
+
+  .question {
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  @media (max-width: 750px) {
+
+    body {
+      padding: 8px;
+    }
+
+    h1 {
+      font-size: 20px;
+    }
+
+    .card {
+      padding: 12px;
+    }
+
+    .workspace {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    #diagram {
+      height: 400px;
+    }
+
+    .measurements {
+      gap: 14px;
+    }
+
+    .slider-row {
+      gap: 8px;
+    }
+
+    .slider-label {
+      font-size: 13px;
+    }
+
+    .slider-marks {
+      margin-left: 105px;
+      margin-right: 75px;
+    }
+
+    #angleValue {
+      font-size: 22px;
+      min-width: 55px;
+    }
+
+    .footer {
+      align-items: flex-start;
+    }
+
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>Exploring Beyond the Pythagorean Theorem</h1>
+    <a class="home-link" href="../index.html">Home</a>
+  </header>
+
+  <p class="subtitle">
+    Keep the lengths of a and b fixed.
+    What happens as the included angle changes?
+  </p>
+
+  <div class="card">
+
+    <!-- ANGLE SLIDER -->
+
+    <div class="slider-row">
+
+      <span class="slider-label">Included angle θ</span>
+
+      <input
+        id="angleSlider"
+        type="range"
+        min="60"
+        max="150"
+        step="1"
+        value="90"
+        aria-label="Included angle theta">
+
+      <span id="angleValue">90°</span>
+
+    </div>
+
+    <div class="slider-marks">
+      <span>60°</span>
+      <span>90°</span>
+      <span>120°</span>
+      <span>150°</span>
+    </div>
+
+    <div class="workspace">
+
+      <!-- GEOMETRIC CONSTRUCTION -->
+
+      <svg
+        id="diagram"
+        viewBox="-12 -20 36 30"
+        preserveAspectRatio="xMidYMid meet"
+        role="img"
+        aria-label="Triangle with squares constructed on its three sides">
+      </svg>
+
+      <!-- AREA COMPARISON -->
+
+      <div class="measurements">
+
+        <div>
+
+          <div class="measurement-label">
+            Combined area of a² and b²
+          </div>
+
+          <div class="measurement-value">
+            100
+          </div>
+
+          <div class="bar-track">
+
+            <div
+              class="bar bar-green"
+              style="width:32%">
+            </div>
+
+            <div
+              class="bar bar-red"
+              style="width:18%">
+            </div>
+
+          </div>
+
+          <div class="bar-caption">
+            64 + 36 = 100
+          </div>
+
+        </div>
+
+        <div>
+
+          <div class="measurement-label">
+            Actual area of c²
+          </div>
+
+          <div
+            id="actualArea"
+            class="measurement-value"
+            style="color:#3879b9">
+            100
+          </div>
+
+          <div class="bar-track">
+
+            <div
+              id="actualBar"
+              class="bar bar-blue"
+              style="width:50%">
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="correction">
+
+          <div class="measurement-label">
+            Area correction
+          </div>
+
+          <div id="correctionValue">
+            0
+          </div>
+
+          <div id="angleType">
+            Right — No correction needed
+          </div>
+
+          <div id="comparison">
+            c² = a² + b²
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- GUIDING QUESTION -->
+
+    <div class="footer">
+
+      <div class="question">
+        Can we find an expression for the missing
+        or additional area?
+      </div>
+
+      <button id="resetButton">Reset</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const a = 8;
+const b = 6;
+
+const RED = "#b85e55";
+const GREEN = "#39844c";
+const BLUE = "#3879b9";
+const DARK = "#243447";
+
+const slider = document.getElementById("angleSlider");
+const diagram = document.getElementById("diagram");
+
+function add(p, q) {
+  return [
+    p[0] + q[0],
+    p[1] + q[1]
+  ];
+}
+
+function midpoint(p, q) {
+  return [
+    (p[0] + q[0]) / 2,
+    (p[1] + q[1]) / 2
+  ];
+}
+
+function polygon(points, fill, stroke, width = 0.08) {
+
+  return `
+    <polygon
+      points="${points.map(p => p.join(",")).join(" ")}"
+      fill="${fill}"
+      stroke="${stroke}"
+      stroke-width="${width}"
+      stroke-linejoin="round"
+    />
+  `;
+
+}
+
+function text(
+  x, y, label,
+  color = DARK,
+  size = 0.75,
+  bold = false
+) {
+
+  return `
+    <text
+      x="${x}"
+      y="${y}"
+      fill="${color}"
+      font-size="${size}"
+      font-family="Arial, Helvetica, sans-serif"
+      text-anchor="middle"
+      dominant-baseline="middle"
+      font-weight="${bold ? "bold" : "normal"}"
+    >${label}</text>
+  `;
+
+}
+
+function point(p, label, dx, dy) {
+
+  return `
+    <circle
+      cx="${p[0]}"
+      cy="${p[1]}"
+      r="0.12"
+      fill="${DARK}"
+    />
+    ${text(
+      p[0] + dx,
+      p[1] + dy,
+      label,
+      DARK,
+      0.65,
+      true
+    )}
+  `;
+
+}
+
+function format(n) {
+
+  if (Math.abs(n) < 0.00001) {
+    return "0";
+  }
+
+  return Number(n.toFixed(2)).toString();
+
+}
+
+/* ----------------------------------------
+   UPDATE GEOMETRIC CONSTRUCTION
+----------------------------------------- */
+
+function update() {
+
+  const angle = Number(slider.value);
+  const t = angle * Math.PI / 180;
+
+  document.getElementById("angleValue")
+    .textContent = angle + "°";
+
+  /* TRIANGLE VERTICES */
+
+  const C = [0, 0];
+
+  const A = [
+    b * Math.cos(t),
+    -b * Math.sin(t)
+  ];
+
+  const B = [a, 0];
+
+  /* PERPENDICULAR VECTORS FOR THE SQUARES */
+
+  // Square on side b.
+  const U = [
+    A[1],
+    -A[0]
+  ];
+
+  // Square on side a.
+  const W = [0, a];
+
+  // Square on side c.
+  const V = [
+    -A[1],
+    A[0] - a
+  ];
+
+  /* AREAS */
+
+  const a2 = a * a;
+  const b2 = b * b;
+
+  const c = Math.hypot(
+    B[0] - A[0],
+    B[1] - A[1]
+  );
+
+  const c2 = c * c;
+
+  const combined = a2 + b2;
+  const difference = c2 - combined;
+
+  /* SQUARE VERTICES */
+
+  const squareB = [
+    C,
+    A,
+    add(A, U),
+    U
+  ];
+
+  const squareA = [
+    C,
+    B,
+    add(B, W),
+    W
+  ];
+
+  const squareC = [
+    A,
+    B,
+    add(B, V),
+    add(A, V)
+  ];
+
+  /* DRAW SQUARES */
+
+  let drawing = "";
+
+  drawing += polygon(
+    squareB,
+    "#e8b5af",
+    RED
+  );
+
+  drawing += polygon(
+    squareA,
+    "#b8d5b4",
+    GREEN
+  );
+
+  drawing += polygon(
+    squareC,
+    "#b9d2eb",
+    BLUE
+  );
+
+  /* DRAW TRIANGLE */
+
+  drawing += polygon(
+    [C, A, B],
+    "#ffffff",
+    DARK,
+    0.14
+  );
+
+  /* SQUARE CENTERS */
+
+  const centerB = midpoint(
+    C,
+    add(A, U)
+  );
+
+  const centerA = midpoint(
+    C,
+    add(B, W)
+  );
+
+  const centerC = midpoint(
+    A,
+    add(B, V)
+  );
+
+  /* AREA LABELS */
+
+  drawing += text(
+    centerB[0],
+    centerB[1] - 0.5,
+    "b²",
+    "#913e36",
+    0.85
+  );
+
+  drawing += text(
+    centerB[0],
+    centerB[1] + 0.6,
+    format(b2),
+    "#913e36",
+    1.1,
+    true
+  );
+
+  drawing += text(
+    centerA[0],
+    centerA[1] - 0.5,
+    "a²",
+    "#28663a",
+    0.85
+  );
+
+  drawing += text(
+    centerA[0],
+    centerA[1] + 0.6,
+    format(a2),
+    "#28663a",
+    1.1,
+    true
+  );
+
+  drawing += text(
+    centerC[0],
+    centerC[1] - 0.5,
+    "c²",
+    "#245b91",
+    0.85
+  );
+
+  drawing += text(
+    centerC[0],
+    centerC[1] + 0.6,
+    format(c2),
+    "#245b91",
+    1.1,
+    true
+  );
+
+  /* INCLUDED ANGLE */
+
+  if (angle === 90) {
+
+    drawing += `
+      <path
+        d="M 0.85 0
+           L 0.85 -0.85
+           L 0 -0.85"
+        fill="none"
+        stroke="#16803c"
+        stroke-width="0.1"
+      />
+    `;
+
+  } else {
+
+    const arcRadius = 1.45;
+
+    drawing += `
+      <path
+        d="M ${arcRadius} 0
+           A ${arcRadius} ${arcRadius} 0 0 0
+           ${arcRadius * Math.cos(t)}
+           ${-arcRadius * Math.sin(t)}"
+        fill="none"
+        stroke="#16803c"
+        stroke-width="0.12"
+      />
+    `;
+
+  }
+
+  drawing += text(
+    2.2 * Math.cos(t / 2),
+    -2.2 * Math.sin(t / 2),
+    "θ",
+    "#16803c",
+    0.85,
+    true
+  );
+
+  /* SIDE LENGTH LABELS */
+
+  drawing += text(
+    a / 2,
+    -0.42,
+    "a = 8",
+    DARK,
+    0.7
+  );
+
+  drawing += text(
+    A[0] / 2 + U[0] * 0.085,
+    A[1] / 2 + U[1] * 0.085,
+    "b = 6",
+    DARK,
+    0.7
+  );
+
+  drawing += text(
+    (A[0] + B[0]) / 2 + V[0] * 0.055,
+    (A[1] + B[1]) / 2 + V[1] * 0.055,
+    "c",
+    DARK,
+    0.75
+  );
+
+  /* VERTEX LABELS */
+
+  drawing += point(A, "A", -0.5, -0.45);
+  drawing += point(B, "B", 0.45, 0.45);
+  drawing += point(C, "C", -0.5, 0.45);
+
+  /* FIXED DRAWING SCALE
+     Keeps the squares visually comparable
+     as the angle changes. */
+
+  diagram.setAttribute(
+    "viewBox",
+    "-12 -20 36 30"
+  );
+
+  diagram.innerHTML = drawing;
+
+  /* --------------------------------------
+     UPDATE AREA COMPARISONS
+  --------------------------------------- */
+
+  document.getElementById("actualArea")
+    .textContent = format(c2);
+
+  document.getElementById("actualBar")
+    .style.width = (c2 / 200 * 100) + "%";
+
+  const correctionValue =
+    document.getElementById("correctionValue");
+
+  const angleType =
+    document.getElementById("angleType");
+
+  const comparison =
+    document.getElementById("comparison");
+
+  correctionValue.textContent =
+    (difference > 0.00001 ? "+" : "") +
+    format(difference);
+
+  /* ACUTE ANGLE */
+
+  if (angle < 90) {
+
+    correctionValue.style.color = "#b45309";
+    angleType.style.color = "#b45309";
+
+    angleType.textContent =
+      "Acute — Remove area";
+
+    comparison.textContent =
+      "c² < a² + b²";
+
+  /* OBTUSE ANGLE */
+
+  } else if (angle > 90) {
+
+    correctionValue.style.color = "#16803c";
+    angleType.style.color = "#16803c";
+
+    angleType.textContent =
+      "Obtuse — Add area";
+
+    comparison.textContent =
+      "c² > a² + b²";
+
+  /* RIGHT ANGLE */
+
+  } else {
+
+    correctionValue.style.color = "#64748b";
+    angleType.style.color = "#64748b";
+
+    angleType.textContent =
+      "Right — No correction needed";
+
+    comparison.textContent =
+      "c² = a² + b²";
+
+  }
+
+}
+
+/* EVENT LISTENERS */
+
+slider.addEventListener("input", update);
+
+document.getElementById("resetButton")
+  .addEventListener("click", function() {
+
+    slider.value = 90;
+    update();
+
+  });
+
+/* INITIALIZE */
+
+update();
+
+</script>
+
+</body>
+</html>
